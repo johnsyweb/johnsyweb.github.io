@@ -7,21 +7,24 @@
   Usage: {% include post-preview-image.html item=post %}
   
   Image selection priority:
-  1. og_image if explicitly set
+  1. preview_image if explicitly set (square-friendly thumbnails)
   2. First image in content
-  3. Author avatar as fallback
+  3. og_image if explicitly set (may be a wide social card)
+  4. Author avatar as fallback
+
+  Social / Open Graph previews still use og_image via post-image-url.html.
 {% endcomment %}
 
 {% assign item = include.item | default: page %}
 
 {% comment %} Get the original image URL and track if it's local {% endcomment %}
 {% assign is_local_image = false %}
-{% if item.og_image %}
-  {% if item.og_image contains '//' %}
-    {% assign original_image = item.og_image %}
+{% if item.preview_image %}
+  {% if item.preview_image contains '//' %}
+    {% assign original_image = item.preview_image %}
   {% else %}
-    {% assign original_image = site.url | append: item.og_image %}
-    {% assign local_path = item.og_image %}
+    {% assign original_image = site.url | append: item.preview_image %}
+    {% assign local_path = item.preview_image %}
     {% assign is_local_image = true %}
   {% endif %}
 {% elsif item.content contains '<img' %}
@@ -32,6 +35,14 @@
   {% else %}
     {% assign original_image = site.url | append: raw_src %}
     {% assign local_path = raw_src %}
+    {% assign is_local_image = true %}
+  {% endif %}
+{% elsif item.og_image %}
+  {% if item.og_image contains '//' %}
+    {% assign original_image = item.og_image %}
+  {% else %}
+    {% assign original_image = site.url | append: item.og_image %}
+    {% assign local_path = item.og_image %}
     {% assign is_local_image = true %}
   {% endif %}
 {% else %}
