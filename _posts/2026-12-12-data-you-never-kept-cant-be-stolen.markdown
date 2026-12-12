@@ -41,15 +41,16 @@ had ended. I have asked Woolworths to erase my records. My request is pending.
 keeping it only as long as you need it. Martin Fowler explains it well in his
 short article on [Datensparsamkeit][fowler], the German word for the same idea.
 
-[Hannah Fry's *Hello World*][hello-world] is the book that made me think hard
-about loyalty cards. They trade a small discount for a detailed record of what
-you buy, when and where. The bargain is easy to accept one checkout at a time.
-The bill arrives years later, when a company you barely think about still knows
-who you are.
+Reading [Hannah Fry's *Hello World*][hello-world] made me think hard about
+loyalty cards. They trade a small discount for a detailed record of what you
+buy, when and where. The bargain is easy to accept one checkout at a time. The
+bill arrives years later, when a company you stopped using long ago exposes
+your data to the internet.
 
-We should be holding and sharing far less personal information than the last
-decade's keep-everything default normalised. That will not happen by accident.
-Individuals, organisations, technologists and governments all have to move.
+For the last decade or more, the default seems to have been to keep everything.
+We should be holding and sharing far less. That will not happen by accident.
+Individuals, organisations, technologists and governments all have to make
+changes.
 
 ## The Wrapped problem
 
@@ -148,7 +149,7 @@ recognition should not be rolled out before the rules are set.
 
 Protecting yourself won't fix the system. Organisations and governments still
 have to change the defaults. Until they do, a few personal habits reduce how
-much of you is sitting in the next database that gets opened.
+much of you is sitting in the next database that gets exposed.
 
 - **Join fewer rewards schemes.** Only join where the value is clear, and ask
   what the data is used for.
@@ -161,8 +162,9 @@ much of you is sitting in the next database that gets opened.
   Keychain][icloud-keychain] or [1Password][1password]. I have no commercial
   interest in either.
 
-Protecting your data is not a moral failing. It is what the system should be
-doing for you, and until it does, these steps are your shield.
+These steps are a shield, not a substitute. The system should be doing this
+work for you. Until it does, holding less of yourself in other people's
+databases is still worth doing.
 
 Data you never kept can't be stolen.
 
