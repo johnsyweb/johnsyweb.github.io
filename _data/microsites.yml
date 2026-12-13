@@ -1,4 +1,24 @@
 microsites:
+  - id: myki
+    title: myki 365-day Pass calculator
+    url: https://www.johnsy.com/myki/
+    image: https://www.johnsy.com/myki/og-image.png
+    image_width: 1200
+    image_height: 630
+    image_alt: "myki 365-day Pass calculator showing a buy verdict and cost comparison"
+    image_title: "Screenshot of the myki Pass calculator"
+    description: "Work out whether locking in a half-price 365-day myki Pass before 31 December 2026 is worth it for your commute, weekends, and fare type. Includes Youth myki guidance and official links."
+    purpose: "Decide if a half-price 365-day myki Pass is worth locking in"
+    features:
+      - Buy / skip verdict with break-even travel days
+      - Weekday, weekend, and leave modelling
+      - Full fare, concession, and Youth paths
+      - Two-year Pass option and shareable URL state
+    seo:
+      keywords: "myki, myki Pass, half-price, Victoria, Melbourne, 365-day Pass, public transport calculator"
+      schema_type: "WebApplication"
+      audience: "Victorian public transport users deciding whether to buy a 365-day myki Pass before half-price fares end"
+
   - id: countdown
     title: Countdown Numbers Game Solver
     url: https://www.johnsy.com/countdown/
