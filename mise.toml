@@ -1,6 +1,6 @@
 [tools]
 ruby = "3.4.13"
-node = "25.2.1"
+node = "25.9.0"
 python = "3.15.3"
 aube = "2.11.3"
 
