@@ -25,6 +25,8 @@ Here is a collection of utitilies I've built for myself, which I share here for 
 
 {% include latest-posts.html limit=10 %}
 
+Or [browse every post by year](/blog/archive/).
+
 If you didn't find what you were looking for then I'm sorry. You could always 
 [drop me a line](/contact) and then I can tell you why you didn't
 find what you were looking for and when (if ever) you can expect to see it on

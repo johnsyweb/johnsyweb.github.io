@@ -105,7 +105,8 @@ sitemap, or when a page links to a redirect stub.
 After publishing a post, open Google Search Console, inspect the new URL and
 choose **Request indexing** (about 10 requests a day are allowed). Google does
 not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
-The home page lists the ten latest posts to help crawlers find them.
+The home page lists the ten latest posts, and `/blog/archive/` lists every
+indexable post by year, so crawlers have a direct link to each one.
 
 ### Git hooks
 
