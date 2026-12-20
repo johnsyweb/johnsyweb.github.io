@@ -76,6 +76,7 @@ exclude:
   - .tool-versions
   - node_modules/
   - scripts/
+  - docs/
   - tmp/
   - vendor/
   - .lighthouseci/
