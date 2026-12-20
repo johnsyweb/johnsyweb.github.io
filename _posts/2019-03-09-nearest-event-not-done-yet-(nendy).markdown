@@ -3,14 +3,14 @@ layout: post
 category: running
 title: Nearest Event Not Done Yet (NENDY)
 description: Pete Johns explains NENDY, shares parkrun tourism adventures around Melbourne, and recommends the Running Challenges extension to find your next event.
-date: 2019-03-09 17:01:45.000000000 +11:00
+date: '2019-03-09 06:01:45 +0000'
 redirect_from:
 - "/bit.ly/pajNENDY/"
 - "/l/NENDY/"
 ---
 Since handing over the [Event
 Director](https://wiki.parkrun.com/index.php/Event_Director) role at [Coburg
-parkrun](/bit.ly/pajCp) to Marcus last year, I've been taking the
+parkrun](/blog/2015/04/22/coburg-parkrun/) to Marcus last year, I've been taking the
 opportunity to enjoy being one of the [parkrun
 adventurers](https://www.facebook.com/parkrunadventurers/) and have been ticking
 off my _Nearest Event Not Done Yet_ (NENDY) as time permits.

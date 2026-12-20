@@ -2,8 +2,8 @@
 layout: post
 category: technology
 title: Essential Browser Plugins
-date: 2019-07-24  9:56:59
-updated_at: 2026-01-15 00:00:00 +11:00
+date: '2019-07-24 09:56:59 +0000'
+updated_at: '2026-01-15 00:00:00 +0000'
 ---
 
 Sometimes my add-ons in [Firefox](https://mozilla.org/firefox/) go absent
@@ -13,7 +13,7 @@ and wondered whether others would find this list useful. So I'm publishing it.
 
 ## 1Password extension (desktop app required)
 
-[You need a password manager. Really.](/bit.ly/improving-online-security)
+[You need a password manager. Really.](/blog/2019/01/21/improving-online-security/)
 
 [https://1password.com/browsers/](https://1password.com/browsers/)
  
@@ -59,7 +59,7 @@ really easy to block unwanted content!
 ## Running Challenges
 
 Adds challenge progress information to your parkrun athlete results page. I've
-written before about how I use this to track my [NENDY](/bit.ly/pajNENDY)
+written before about how I use this to track my [NENDY](/blog/2019/03/09/nearest-event-not-done-yet-(nendy)/)
 and since then I've helped to add the
 [v-index](https://running-challenges.co.uk/2019/06/09/v0.7.6-released.html).
 
