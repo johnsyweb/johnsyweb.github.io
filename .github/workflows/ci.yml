@@ -209,6 +209,19 @@ jobs:
       - name: Check indexability
         run: ruby scripts/validate_indexability.rb
 
+  # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
+  # pushes; this job covers every other pull request so merges are not blocked.
+  renovate-verify:
+    runs-on: ubuntu-latest
+    needs:
+      - test
+      - validate-html
+      - validate-seo
+    if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'renovate/')
+    steps:
+      - name: Non-Renovate merge gate
+        run: echo "Required CI jobs are green; renovate-verify is satisfied for non-Renovate PRs."
+
   check-external-links:
     runs-on: ubuntu-latest
     needs: test
