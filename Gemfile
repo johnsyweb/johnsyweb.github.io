@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 3.10"
+gem "jekyll", "~> 4.0"
 gem "jekyll-paginate"
 gem "jekyll-redirect-from"
 gem "jekyll-sitemap"
