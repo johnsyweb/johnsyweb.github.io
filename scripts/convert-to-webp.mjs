@@ -2,14 +2,14 @@
 
 /**
  * Convert images to WebP format for optimal web delivery
- * 
+ *
  * Strategy:
  *   - Blog post images (images/): WebP stored side-by-side with originals
  *   - Utility screenshots (assets/images/utilities/): WebP stored in assets/images/webp/
- * 
+ *
  * Usage:
  *   node scripts/convert-to-webp.mjs [source-dir|all] [quality]
- * 
+ *
  * Examples:
  *   node scripts/convert-to-webp.mjs                          # Convert blog images (side-by-side)
  *   node scripts/convert-to-webp.mjs images 85                # Convert blog images at quality 85
@@ -43,14 +43,11 @@ const sourceArg = process.argv[2];
 const quality = parseInt(process.argv[3]) || DEFAULT_QUALITY;
 
 // Determine processing mode and source directories
-let sideBySideMode = true;
 let sourceDirs = [];
 
 if (sourceArg === 'all') {
   sourceDirs = [...SIDE_BY_SIDE_DIRS, ...CENTRALIZED_DIRS];
 } else if (sourceArg) {
-  // Check if provided directory should use side-by-side or centralized
-  sideBySideMode = SIDE_BY_SIDE_DIRS.includes(sourceArg);
   sourceDirs = [sourceArg];
 } else {
   // Default: process blog images side-by-side
@@ -70,16 +67,14 @@ async function checkCwebpInstalled() {
 // Convert a single image to WebP
 async function convertToWebP(sourcePath, outputPath, quality) {
   return new Promise((resolve, reject) => {
-    const args = [
-      sourcePath,
-      '-q', quality.toString(),
-      '-o', outputPath
-    ];
+    const args = [sourcePath, '-q', quality.toString(), '-o', outputPath];
 
-    console.log(`Converting: ${relative(ROOT, sourcePath)} -> ${relative(ROOT, outputPath)}`);
-    
+    console.log(
+      `Converting: ${relative(ROOT, sourcePath)} -> ${relative(ROOT, outputPath)}`,
+    );
+
     const convert = spawn('cwebp', args);
-    
+
     convert.stderr.on('data', (data) => {
       // cwebp outputs progress to stderr, which is normal
       // Only log if it looks like an error
@@ -88,7 +83,7 @@ async function convertToWebP(sourcePath, outputPath, quality) {
         console.error(output);
       }
     });
-    
+
     convert.on('close', (code) => {
       if (code === 0) {
         resolve();
@@ -102,11 +97,11 @@ async function convertToWebP(sourcePath, outputPath, quality) {
 // Recursively find all images in a directory
 async function findImages(dir, images = []) {
   const entries = await readdir(dir);
-  
+
   for (const entry of entries) {
     const fullPath = join(dir, entry);
     const stats = await stat(fullPath);
-    
+
     if (stats.isDirectory()) {
       // Skip the webp output directory
       if (fullPath.includes(WEBP_OUTPUT_DIR)) {
@@ -120,7 +115,7 @@ async function findImages(dir, images = []) {
       }
     }
   }
-  
+
   return images;
 }
 
@@ -129,12 +124,12 @@ function getWebPPath(sourcePath) {
   const relativePath = relative(ROOT, sourcePath);
   const dirName = dirname(sourcePath);
   const baseName = basename(sourcePath, extname(sourcePath));
-  
+
   // Check if this directory should use side-by-side storage
-  const useSideBySide = SIDE_BY_SIDE_DIRS.some(dir => 
-    relativePath.startsWith(dir + '/')
+  const useSideBySide = SIDE_BY_SIDE_DIRS.some((dir) =>
+    relativePath.startsWith(dir + '/'),
   );
-  
+
   if (useSideBySide) {
     // Store WebP next to the original image
     return join(dirName, `${baseName}.webp`);
@@ -147,7 +142,7 @@ function getWebPPath(sourcePath) {
 // Main conversion process
 async function convertImages() {
   console.log('🖼️  WebP Image Converter\n');
-  
+
   // Check if cwebp is installed
   const hasWebP = await checkCwebpInstalled();
   if (!hasWebP) {
@@ -155,21 +150,23 @@ async function convertImages() {
     console.error('\nInstall it with:');
     console.error('  macOS:   brew install webp');
     console.error('  Ubuntu:  apt-get install webp');
-    console.error('  Windows: Download from https://developers.google.com/speed/webp/download\n');
+    console.error(
+      '  Windows: Download from https://developers.google.com/speed/webp/download\n',
+    );
     process.exit(1);
   }
-  
+
   // Ensure output directory exists for centralized storage
   const webpDir = join(ROOT, WEBP_OUTPUT_DIR);
-  const needsCentralizedDir = sourceDirs.some(dir => 
-    CENTRALIZED_DIRS.includes(dir)
+  const needsCentralizedDir = sourceDirs.some((dir) =>
+    CENTRALIZED_DIRS.includes(dir),
   );
-  
+
   if (needsCentralizedDir && !existsSync(webpDir)) {
     await mkdir(webpDir, { recursive: true });
     console.log(`✅ Created output directory: ${WEBP_OUTPUT_DIR}\n`);
   }
-  
+
   // Find all images
   const allImages = [];
   for (const sourceDir of sourceDirs) {
@@ -182,34 +179,34 @@ async function convertImages() {
       console.warn(`⚠️  Warning: Directory not found: ${sourceDir}`);
     }
   }
-  
+
   console.log(`\n📊 Found ${allImages.length} images to convert`);
   console.log(`⚙️  Quality setting: ${quality}\n`);
-  
+
   if (allImages.length === 0) {
     console.log('No images found to convert.');
     return;
   }
-  
+
   // Convert images
   let converted = 0;
   let skipped = 0;
   let failed = 0;
-  
+
   for (const imagePath of allImages) {
     const webpPath = getWebPPath(imagePath);
-    
+
     // Check if WebP version already exists and is newer
     if (existsSync(webpPath)) {
       const sourceStats = await stat(imagePath);
       const webpStats = await stat(webpPath);
-      
+
       if (webpStats.mtime > sourceStats.mtime) {
         skipped++;
         continue;
       }
     }
-    
+
     try {
       await convertToWebP(imagePath, webpPath, quality);
       converted++;
@@ -218,7 +215,7 @@ async function convertImages() {
       failed++;
     }
   }
-  
+
   console.log('\n' + '='.repeat(60));
   console.log('✨ Conversion complete!');
   console.log(`   Converted: ${converted}`);

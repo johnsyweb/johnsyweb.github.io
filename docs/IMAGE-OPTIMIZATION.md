@@ -5,13 +5,15 @@ This site uses WebP images for optimal performance while maintaining fallbacks f
 ## Two-Strategy Approach
 
 ### 1. Blog Post Images (Side-by-Side Storage)
+
 - **Location**: `images/` directory
 - **Strategy**: WebP versions stored next to originals
-- **Example**: 
+- **Example**:
   - Original: `images/2019-01-21-password-entry.png`
   - WebP: `images/2019-01-21-password-entry.webp`
 
 ### 2. Utility/Microsite Screenshots (Centralized Storage)
+
 - **Location**: WebP only in `assets/images/webp/`
 - **Strategy**: Downloads from microsites, converts to WebP, deletes originals
 - **Auto-generated paths**: WebP path determined from utility `id`
@@ -73,8 +75,8 @@ node scripts/convert-to-webp.mjs all 85
 ### Using the Responsive Image Include
 
 ```liquid
-{% include responsive-image.html 
-   src="/images/2019-01-21-password-entry.png" 
+{% include responsive-image.html
+   src="/images/2019-01-21-password-entry.png"
    alt="Password Entry Screen"
    title="1Password entry form"
    width="1200"
@@ -83,6 +85,7 @@ node scripts/convert-to-webp.mjs all 85
 ```
 
 **Benefits:**
+
 - Automatically serves WebP to supported browsers
 - Falls back to PNG/JPG for older browsers
 - Includes width/height for better CLS scores
@@ -91,7 +94,7 @@ node scripts/convert-to-webp.mjs all 85
 ### Traditional Markdown (Still Works)
 
 ```markdown
-![Password Entry](/images/2019-01-21-password-entry.png "1Password entry form")
+![Password Entry](/images/2019-01-21-password-entry.png '1Password entry form')
 ```
 
 This will serve the PNG/JPG. To get WebP benefits, use the include above.
@@ -104,14 +107,15 @@ Utility cards automatically use the `<picture>` element with WebP support. **Web
 # _data/parkrun-utilities.yml or _data/microsites.yml
 - id: example
   title: Example Tool
-  image: https://www.johnsy.com/example/og-image.png  # External URL
+  image: https://www.johnsy.com/example/og-image.png # External URL
   image_width: 1200
   image_height: 630
-  image_alt: "Example tool interface"
-  image_title: "Screenshot of Example tool showing main features"
+  image_alt: 'Example tool interface'
+  image_title: 'Screenshot of Example tool showing main features'
 ```
 
 **Automatic behavior:**
+
 - External images (starting with `http`): Fetched and converted to WebP by `fetch:utility-images` script
 - WebP path auto-generated: `/assets/images/webp/example.webp` (from `id: example`)
 - No need to manually specify `image_webp` field
@@ -120,7 +124,7 @@ Utility cards automatically use the `<picture>` element with WebP support. **Web
 
 - **WebP Size Savings**: Typically 25-35% smaller than PNG/JPG
 - **Faster Page Loads**: Smaller files = faster downloads
-- **Better Core Web Vitals**: 
+- **Better Core Web Vitals**:
   - LCP (Largest Contentful Paint): Faster image loading
   - CLS (Cumulative Layout Shift): Width/height prevent layout shifts
 - **SEO Benefits**: Page speed is a ranking factor
@@ -128,16 +132,19 @@ Utility cards automatically use the `<picture>` element with WebP support. **Web
 ## Build Process Integration
 
 **For blog images** (side-by-side WebP):
+
 ```bash
 aube run build:images
 ```
 
 **For utility screenshots** (automated fetch + convert):
+
 ```bash
 aube run update:utility-images
 ```
 
 The conversion scripts:
+
 - Only convert images that have been modified (checks timestamps)
 - Skip already up-to-date WebP versions
 - Support configurable quality settings (default: 85)
@@ -146,6 +153,7 @@ The conversion scripts:
 ## Browser Support
 
 WebP is supported by:
+
 - Chrome 23+
 - Firefox 65+
 - Edge 18+

@@ -8,7 +8,10 @@ const modeArg = args.find((arg) => arg.startsWith('--mode='));
 const mode = modeArg ? modeArg.split('=')[1] : 'incremental';
 
 const siteDir = process.env.SITE_DIR || '_site';
-const siteUrl = (process.env.SITE_URL || 'https://www.johnsy.com').replace(/\/$/, '');
+const siteUrl = (process.env.SITE_URL || 'https://www.johnsy.com').replace(
+  /\/$/,
+  '',
+);
 const verifiedHost = new URL(siteUrl).host;
 const key = process.env.INDEXNOW_KEY;
 const logLevel = (process.env.LOG_LEVEL || 'info').toLowerCase();
@@ -44,7 +47,10 @@ function toDebugPayload(payload) {
   return {
     ...payload,
     key: redactSecret(payload.key),
-    keyLocation: payload.keyLocation.replace(payload.key, redactSecret(payload.key)),
+    keyLocation: payload.keyLocation.replace(
+      payload.key,
+      redactSecret(payload.key),
+    ),
   };
 }
 
@@ -73,18 +79,22 @@ async function walkHtmlFiles(dir) {
         return [fullPath];
       }
       return [];
-    })
+    }),
   );
   return files.flat();
 }
 
 function extractCanonical(html) {
-  const match = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["'][^>]*>/i);
+  const match = html.match(
+    /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["'][^>]*>/i,
+  );
   return match ? match[1] : '';
 }
 
 function hasNoindex(html) {
-  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+  return /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(
+    html,
+  );
 }
 
 function normalizeForIndexNow(url) {
@@ -103,7 +113,9 @@ function normalizeForIndexNow(url) {
 }
 
 function parsePostUrlFromPath(postPath) {
-  const postMatch = postPath.match(/^_posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.(markdown|md|html)$/);
+  const postMatch = postPath.match(
+    /^_posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.(markdown|md|html)$/,
+  );
   if (!postMatch) {
     return null;
   }
@@ -130,7 +142,11 @@ async function collectRssClubUrls() {
     if (!entry.isFile()) {
       continue;
     }
-    if (!entry.name.endsWith('.md') && !entry.name.endsWith('.markdown') && !entry.name.endsWith('.html')) {
+    if (
+      !entry.name.endsWith('.md') &&
+      !entry.name.endsWith('.markdown') &&
+      !entry.name.endsWith('.html')
+    ) {
       continue;
     }
 
@@ -184,13 +200,19 @@ async function collectSiteUrls() {
     }
   }
 
-  console.log(`Collected ${urls.size} eligible IndexNow URL(s); skipped ${skippedNoindex} noindex page(s), ${skippedRssClub} rss-club page(s), and ${skippedInvalidCanonical} out-of-scope canonical URL(s).`);
+  console.log(
+    `Collected ${urls.size} eligible IndexNow URL(s); skipped ${skippedNoindex} noindex page(s), ${skippedRssClub} rss-club page(s), and ${skippedInvalidCanonical} out-of-scope canonical URL(s).`,
+  );
 
   return [...urls];
 }
 
 function mapPathToUrl(changedPath) {
-  if (changedPath === 'index.markdown' || changedPath === 'index.md' || changedPath === 'index.html') {
+  if (
+    changedPath === 'index.markdown' ||
+    changedPath === 'index.md' ||
+    changedPath === 'index.html'
+  ) {
     return `${siteUrl}/`;
   }
 
@@ -198,7 +220,9 @@ function mapPathToUrl(changedPath) {
     return `${siteUrl}/404.html`;
   }
 
-  const postMatch = changedPath.match(/^_posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.(markdown|md|html)$/);
+  const postMatch = changedPath.match(
+    /^_posts\/(\d{4})-(\d{2})-(\d{2})-(.+)\.(markdown|md|html)$/,
+  );
   if (postMatch) {
     const [, year, month, day, slug] = postMatch;
     return `${siteUrl}/blog/${year}/${month}/${day}/${slug}/`;
@@ -213,18 +237,26 @@ function mapPathToUrl(changedPath) {
 }
 
 function getChangedFiles() {
-  if (!beforeSha || !currentSha || beforeSha === '0000000000000000000000000000000000000000') {
+  if (
+    !beforeSha ||
+    !currentSha ||
+    beforeSha === '0000000000000000000000000000000000000000'
+  ) {
     return [];
   }
 
   try {
-    const output = execSync(`git diff --name-only ${beforeSha} ${currentSha}`, { encoding: 'utf8' });
+    const output = execSync(`git diff --name-only ${beforeSha} ${currentSha}`, {
+      encoding: 'utf8',
+    });
     return output
       .split('\n')
       .map((line) => line.trim())
       .filter(Boolean);
   } catch (error) {
-    console.log(`::warning::Unable to compute changed files for IndexNow: ${error.message}`);
+    console.log(
+      `::warning::Unable to compute changed files for IndexNow: ${error.message}`,
+    );
     return null;
   }
 }
@@ -234,17 +266,24 @@ async function collectIncrementalUrls() {
   const eligibleUrls = new Set(await collectSiteUrls());
 
   if (changedFiles === null) {
-    console.log('::warning::Falling back to full IndexNow submission because incremental diff could not be computed.');
+    console.log(
+      '::warning::Falling back to full IndexNow submission because incremental diff could not be computed.',
+    );
     return [...eligibleUrls];
   }
 
   if (changedFiles.length === 0) {
-    console.log('::warning::Falling back to full IndexNow submission because no changed files were detected.');
+    console.log(
+      '::warning::Falling back to full IndexNow submission because no changed files were detected.',
+    );
     return [...eligibleUrls];
   }
 
-  const sharedTemplateChanged = changedFiles.some((file) =>
-    file.startsWith('_layouts/') || file.startsWith('_includes/') || file === '_config.yml'
+  const sharedTemplateChanged = changedFiles.some(
+    (file) =>
+      file.startsWith('_layouts/') ||
+      file.startsWith('_includes/') ||
+      file === '_config.yml',
   );
 
   if (sharedTemplateChanged) {
@@ -260,7 +299,9 @@ async function collectIncrementalUrls() {
   }
 
   if (urls.size === 0) {
-    console.log('::warning::Falling back to full IndexNow submission because incremental mapping produced no URLs.');
+    console.log(
+      '::warning::Falling back to full IndexNow submission because incremental mapping produced no URLs.',
+    );
     return [...eligibleUrls];
   }
 
@@ -298,22 +339,31 @@ async function submitUrls(urls) {
   }
 
   logDebug('IndexNow response:');
-  logDebug(JSON.stringify({
-    status: response.status,
-    ok: response.ok,
-    headers: responseHeaders,
-    body: responseText,
-  }, null, 2));
+  logDebug(
+    JSON.stringify(
+      {
+        status: response.status,
+        ok: response.ok,
+        headers: responseHeaders,
+        body: responseText,
+      },
+      null,
+      2,
+    ),
+  );
 
   if (!response.ok) {
-    throw new Error(`IndexNow submission failed (${response.status}): ${responseText}`);
+    throw new Error(
+      `IndexNow submission failed (${response.status}): ${responseText}`,
+    );
   }
 
   console.log(`Submitted ${urls.length} URL(s) to IndexNow.`);
 }
 
 async function run() {
-  const urls = mode === 'full' ? await collectSiteUrls() : await collectIncrementalUrls();
+  const urls =
+    mode === 'full' ? await collectSiteUrls() : await collectIncrementalUrls();
   await submitUrls(urls);
 }
 

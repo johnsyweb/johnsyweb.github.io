@@ -1,0 +1,55 @@
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ["post-dates"] {
+        glob = List("_posts/*.md", "_posts/*.markdown")
+        check = "ruby scripts/validate_post_utc_dates.rb {{files}}"
+      }
+      ["book-reviews"] {
+        glob = List("_posts/*.md", "_posts/*.markdown")
+        check = "ruby scripts/validate_book_reviews.rb {{files}}"
+      }
+      ["rubocop"] {
+        glob = List("*.rb", "Rakefile", "Gemfile")
+        check = "bundle exec rubocop {{files}}"
+      }
+      ["eslint"] {
+        glob = List("scripts/**/*.mjs", "eslint.config.js")
+        check = "aube exec eslint {{files}}"
+      }
+      ["prettier"] {
+        glob = List("*.css", "*.js", "*.json", "*.mjs", "*.yaml", "*.yml", "docs/*.md", "docs/**/*.md")
+        check = "aube exec prettier --check {{files}}"
+        fix = "aube exec prettier --write {{files}}"
+      }
+    }
+  }
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "aube exec commitlint --edit {{commit_msg_file}}"
+        exclusive = true
+      }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["ruby-tests"] {
+        check = "bundle exec rake test_ruby"
+        exclusive = true
+      }
+      ["node-tests"] {
+        check = "aube run test:scripts"
+        exclusive = true
+      }
+      ["indexability"] {
+        check = "bundle exec rake validate_indexability"
+        exclusive = true
+      }
+    }
+  }
+}

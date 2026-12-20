@@ -1,0 +1,35 @@
+# Generated, vendored or Jekyll content files that Prettier must not rewrite
+*.html
+*.min.css
+*.min.js
+.jekyll-cache/
+.lighthouseci/
+/404.md
+/about/
+/albums/
+/assets/pagefind/
+/bit.ly/
+/blog/
+/books/
+/careerbreak/
+/contact/
+/images/
+/index.markdown
+/l/
+/parkrun-utilities/
+/qrty/
+/search/
+/sig/
+/spiritrompe/
+_includes/
+_layouts/
+_posts/
+_site/
+aube-lock.yaml
+events.json
+Gemfile.lock
+# Rewritten by scripts/update_readme.rb in CI, between its TOC markers
+README.md
+node_modules/
+tmp/
+vendor/

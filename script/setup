@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Set up the project after a fresh clone, including git hooks"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+"$(dirname "$0")/bootstrap"
+
+if [[ "$(git config --local core.hooksPath || true)" == ".githooks" ]]; then
+  git config --local --unset core.hooksPath
+fi
+hk install --mise

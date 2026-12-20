@@ -1,16 +1,16 @@
 ---
 name: johnsy.com
-feed_title: "Pete Johns - Blog entries of the highest uptodateness"
+feed_title: 'Pete Johns - Blog entries of the highest uptodateness'
 url: https://www.johnsy.com
-description: "Pete Johns (/piːt ʤɒnz/ - he/him/his): Human being; just like you."
+description: 'Pete Johns (/piːt ʤɒnz/ - he/him/his): Human being; just like you.'
 description_html: |
   Pete Johns (<a href="https://namedrop.io/petejohns"><em>/piːt ʤɒnz/</em></a> -
   <a href="https://pronouns.org/he">he/him/his</a>): Human being; just like you.
 seo:
   description_target_min_length: 120
   description_max_length: 160
-  blog_description_prefix: "Blog post by"
-  description_suffix: "Read more on johnsy.com."
+  blog_description_prefix: 'Blog post by'
+  description_suffix: 'Read more on johnsy.com.'
 keywords:
   - Pete Johns
   - Peter Johns
@@ -61,13 +61,13 @@ apple_touch_icon_sizes:
 
 permalink: /blog/:year/:month/:day/:title/
 paginate: 10
-paginate_path: "blog/page:num/"
+paginate_path: 'blog/page:num/'
 timezone: Etc/UTC
 hilighter: pygments
 
 exclude:
-  - ".*"
-  - ".*/"
+  - '.*'
+  - '.*/'
   - .lighthouseci/
   - .lighthouserc*.json
   - .tool-versions
@@ -76,11 +76,11 @@ exclude:
   - config/
   - docs/
   - eslint.config.js
-  - "Gemfile*"
+  - 'Gemfile*'
   - LICENSE
   - mise.toml
   - node_modules/
-  - "package*.json"
+  - 'package*.json'
   - Rakefile
   - README.md
   - requirements.txt

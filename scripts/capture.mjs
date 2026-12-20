@@ -23,10 +23,17 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv);
 const branchBase = args['branch-url'] || 'http://127.0.0.1:4100';
 const mainBase = args['main-url'] || 'http://127.0.0.1:4101';
-const outDir = path.resolve(args['out-dir'] || path.join(__dirname, '..', 'images'));
-const tmpDir = path.resolve(args['tmp-dir'] || path.join(__dirname, '..', 'tmp'));
+const outDir = path.resolve(
+  args['out-dir'] || path.join(__dirname, '..', 'images'),
+);
+const tmpDir = path.resolve(
+  args['tmp-dir'] || path.join(__dirname, '..', 'tmp'),
+);
 const outPrefix = args['out-prefix'] || 'comparison';
-const pagesArg = (args['pages'] || '/about/').split(',').map(s => s.trim()).filter(Boolean);
+const pagesArg = (args['pages'] || '/about/')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const modes = [
   { name: 'light', colorScheme: 'light' },
   { name: 'dark', colorScheme: 'dark' },
@@ -58,7 +65,10 @@ try {
     for (const urlPath of pagesArg) {
       const slug = slugForPath(urlPath);
       const mainShot = path.join(tmpDir, `tmp-${slug}-${mode.name}-main.png`);
-      const branchShot = path.join(tmpDir, `tmp-${slug}-${mode.name}-branch.png`);
+      const branchShot = path.join(
+        tmpDir,
+        `tmp-${slug}-${mode.name}-branch.png`,
+      );
       const combined = path.join(outDir, `${outPrefix}-${mode.name}.png`);
 
       console.log(`  Main:    ${mainBase}${urlPath}`);
@@ -70,9 +80,22 @@ try {
       await page.screenshot({ path: branchShot, fullPage: true });
 
       // Stitch using ImageMagick (prefer magick, fallback to convert)
-      const candidates = ['magick', '/usr/local/bin/magick', '/opt/homebrew/bin/magick', '/usr/bin/magick', 'convert', '/usr/local/bin/convert', '/opt/homebrew/bin/convert', '/usr/bin/convert'];
-      const bin = candidates.find(b => {
-        try { return spawnSync(b, ['-version']).status === 0; } catch { return false; }
+      const candidates = [
+        'magick',
+        '/usr/local/bin/magick',
+        '/opt/homebrew/bin/magick',
+        '/usr/bin/magick',
+        'convert',
+        '/usr/local/bin/convert',
+        '/opt/homebrew/bin/convert',
+        '/usr/bin/convert',
+      ];
+      const bin = candidates.find((b) => {
+        try {
+          return spawnSync(b, ['-version']).status === 0;
+        } catch {
+          return false;
+        }
       });
       if (bin) {
         const args = [mainShot, branchShot, '+append', combined];
@@ -83,7 +106,9 @@ try {
           console.log(`    Saved: ${combined}`);
         }
       } else {
-        console.warn('    ImageMagick not found; leaving separate screenshots in tmp');
+        console.warn(
+          '    ImageMagick not found; leaving separate screenshots in tmp',
+        );
       }
     }
     await browser.close();
