@@ -80,7 +80,8 @@ exclude:
   - vendor/
   - .lighthouseci/
   - .lighthouserc*.json
-  - pnpm-lock.yaml
+  - aube-lock.yaml
+  - aube-workspace.yaml
 
 plugins:
   - jekyll-paginate

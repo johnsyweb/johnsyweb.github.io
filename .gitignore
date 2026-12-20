@@ -9,10 +9,8 @@
 .bundle/
 vendor/bundle/
 
-# Node/pnpm for Lighthouse CI
+# Node tooling (aube) for CSS/JS minification, images and Lighthouse CI
 node_modules/
-pnpm-lock.yaml
-.pnpm-store/
 
 # Lighthouse CI outputs
 .lighthouseci/
