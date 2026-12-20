@@ -77,7 +77,7 @@ task :test_ruby do
   end
 end
 
-task :test => %i[test_ruby build validate_feeds validate_rss_club lighthouse_styles] do
+task :test => %i[test_ruby build validate_feeds validate_rss_club validate_indexability lighthouse_styles] do
   options = {
     cache:
     {
@@ -346,6 +346,11 @@ task :validate_feeds => :build do
   end
 
   validate_feeds_internal
+end
+
+desc "Fail if the built site offers noindex pages or redirect stubs to search engines"
+task :validate_indexability => :build do
+  mise_sh("ruby scripts/validate_indexability.rb")
 end
 
 desc "Validate rss-club behaviour and storage rules"

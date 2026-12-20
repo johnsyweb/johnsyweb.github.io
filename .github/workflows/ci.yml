@@ -206,6 +206,9 @@ jobs:
           SEO_DESC_DUP_SEVERITY: warn
         run: node scripts/seo-audit.mjs
 
+      - name: Check indexability
+        run: ruby scripts/validate_indexability.rb
+
   check-external-links:
     runs-on: ubuntu-latest
     needs: test
