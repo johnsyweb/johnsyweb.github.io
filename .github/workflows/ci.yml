@@ -59,6 +59,9 @@ jobs:
       - name: Optimize blog post images to WebP
         run: pnpm run build:images
 
+      - name: Run Ruby unit tests
+        run: bundle exec rake test_ruby
+
       - name: Run build and pre-checks
         env:
           SKIP_IMAGE_OPTIMIZATION: "true"

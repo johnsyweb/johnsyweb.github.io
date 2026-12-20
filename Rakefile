@@ -70,7 +70,14 @@ task :write, [:title, :categories] do |_t, args|
   puts "Now open #{path} in an editor."
 end
 
-task :test => %i[build validate_feeds validate_rss_club lighthouse_styles] do
+desc "Run Ruby unit tests for scripts/lib"
+task :test_ruby do
+  Dir["scripts/lib/*_test.rb"].sort.each do |path|
+    mise_sh("ruby #{path.shellescape}") || abort("#{path} failed")
+  end
+end
+
+task :test => %i[test_ruby build validate_feeds validate_rss_club lighthouse_styles] do
   options = {
     cache:
     {

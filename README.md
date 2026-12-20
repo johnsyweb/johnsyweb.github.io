@@ -36,6 +36,12 @@ The full test suite is `rake test` (build, HTML/feed validation, Lighthouse styl
 mise exec -- rake test
 ```
 
+Ruby helpers under `scripts/lib/` have Minitest unit tests (run as part of `rake test`):
+
+```bash
+mise exec -- rake test_ruby
+```
+
 Node helpers under `scripts/lib/` have unit tests:
 
 ```bash
