@@ -11,7 +11,12 @@
     {% elsif effective_title == base_site_title %}
       <title>{{ base_site_title }}</title>
     {% else %}
-      <title>{{ effective_title }} | {{ base_site_title }}</title>
+      {% capture suffixed_title %}{{ effective_title }} | {{ base_site_title }}{% endcapture %}
+      {% if suffixed_title.size > 60 %}
+        <title>{{ effective_title }}</title>
+      {% else %}
+        <title>{{ suffixed_title }}</title>
+      {% endif %}
     {% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
