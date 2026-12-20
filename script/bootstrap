@@ -17,7 +17,7 @@ mise exec -- bundle config set path "vendor/bundle"
 mise exec -- bundle install --jobs 4 --retry 3
 
 echo "==> Installing Node.js dependencies"
-mise exec -- pnpm install
+mise exec -- aube install
 
 echo "==> Installing Python dependencies"
 mise exec -- python -m pip install --upgrade pip

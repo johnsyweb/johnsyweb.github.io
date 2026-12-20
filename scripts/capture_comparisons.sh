@@ -6,7 +6,7 @@ set -euo pipefail
 #
 # Requirements:
 # - bundler (bundle exec jekyll)
-# - pnpm (for playwright)
+# - aube (for playwright)
 # - ImageMagick (magick/convert) for stitching (optional)
 #
 # Usage:
@@ -89,11 +89,11 @@ for port in "$BRANCH_PORT" "$MAIN_PORT"; do
     nc -z 127.0.0.1 "$port" 2>/dev/null || { echo "Port $port not listening" >&2; exit 1; }
   done
 
-# Ensure browser is available (normally handled by pnpm postinstall)
-pnpm exec playwright install chromium >/dev/null 2>&1 || true
+# Ensure the browser is available
+aube exec playwright install chromium >/dev/null 2>&1 || true
 
 OUT_PREFIX="${DATE_STR}-${POST_SLUG}"
-pnpm exec node scripts/capture.mjs \
+aube exec node scripts/capture.mjs \
   --branch-url "http://127.0.0.1:${BRANCH_PORT}" \
   --main-url "http://127.0.0.1:${MAIN_PORT}" \
   --out-dir "${IMAGES_DIR}" \

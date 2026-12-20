@@ -16,7 +16,7 @@ const cssFiles = [
 const minifyCSS = (file) => {
   const minFile = file.replace('.css', '.min.css');
   try {
-    execSync(`pnpm exec cleancss -O2 --inline=none -o ${minFile} ${file}`, {
+    execSync(`aube exec cleancss -O2 --inline=none -o ${minFile} ${file}`, {
       cwd: projectRoot,
       stdio: 'inherit'
     });
