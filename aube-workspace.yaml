@@ -4,3 +4,8 @@ paranoid: true
 packageManagerStrictVersion: true
 # 7 days: aligned with Renovate minimumReleaseAge in johnsyweb/renovate-config
 minimumReleaseAge: 10080
+# Reviewed: chromium-bidi moved to Chrome-aligned versions (10.4.0 -> 157.x),
+# published by Google's chrome-devtools-npm account without trusted-publisher
+# evidence. Pulled in by puppeteer-core 24 via @lhci/cli 0.17.
+trustPolicyExclude:
+  - 'chromium-bidi@157.0.8090-0'
