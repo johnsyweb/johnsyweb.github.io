@@ -9,7 +9,7 @@ A complete waste of cyberspace.
 This project uses [mise](https://mise.jdx.dev) for Ruby, Node, and [aube](https://aube.jdx.dev) (the Node package manager; there is no pnpm or npm). Do not rely on system Ruby or Bundler.
 
 1. Install mise: <https://mise.jdx.dev>
-2. In this repo run: `mise run bootstrap`
+2. In this repo run: `mise run setup` (installs dependencies and git hooks; `mise run bootstrap` installs dependencies only)
 3. Start local development with: `mise run server`
 4. Use `mise exec -- rake …` for ad hoc tasks (or ensure your shell has `mise activate` so `rake` and `aube` come from mise).
 
@@ -124,18 +124,15 @@ mise run update-deps  # show outdated Node packages and bump within package.json
 
 ### Git hooks
 
-Enable the repository-managed hooks path once per clone:
+Hooks are managed with [hk](https://hk.jdx.dev) (`hk.pkl`). `mise run setup` installs the toolchain and dependencies and registers the hooks; run it once per clone. It also removes the old `core.hooksPath` setting if it still points at `.githooks`.
 
-```bash
-git config core.hooksPath .githooks
-chmod +x .githooks/pre-commit .githooks/pre-push
-```
+| Hook         | Checks                                                                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pre-commit` | Staged posts for UTC (`+0000`) timestamps and valid book-review ISBN-13s; RuboCop on staged Ruby; ESLint on staged scripts; Prettier on staged files |
+| `commit-msg` | [Conventional Commits](https://www.conventionalcommits.org/) via commitlint                                                                          |
+| `pre-push`   | Ruby and Node unit tests, then the indexability audit (which builds the site)                                                                        |
 
-**pre-commit** checks staged `_posts` files for UTC (`+0000`) timestamps.
-
-**pre-push** builds the site. If Docker is running, it also runs `vnu` (the same
-HTML validator class used in CI). If Docker is unavailable, the hook warns and
-skips `vnu`.
+HTML validation with `vnu` runs in CI only (`validate-html`). Prettier ignores Jekyll pages, Liquid includes and layouts, posts, generated files and the script-managed `README.md`; see `.prettierignore`. RuboCop records existing offences in `.rubocop_todo.yml` so only new ones fail; remove entries as the code is cleaned up. Format everything Prettier covers with `mise exec -- aube run format`.
 
 ### Syndication
 
