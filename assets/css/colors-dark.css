@@ -119,6 +119,11 @@ blockquote {
 	border-color: #2C2C2C;
 }
 
+.latest-posts time,
+.utility-row-text p {
+	color: #BDBDBD;
+}
+
 .utility-meta {
 	background: #1E1E1E;
 	color: #BDBDBD;

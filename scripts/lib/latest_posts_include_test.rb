@@ -12,8 +12,8 @@ class LatestPostsIncludeTest < Minitest::Test
     Liquid::Template.parse(File.read(INCLUDE_PATH)).render("site" => site, "include" => include_options)
   end
 
-  def post(title, url, noindex: nil)
-    { "title" => title, "url" => url, "noindex" => noindex }
+  def post(title, url, noindex: nil, date: "2026-12-12")
+    { "title" => title, "url" => url, "noindex" => noindex, "date" => date }
   end
 
   def numbered_posts(count)
@@ -25,6 +25,12 @@ class LatestPostsIncludeTest < Minitest::Test
 
     assert_operator html.index("Newest"), :<, html.index("Older")
     assert_includes html, 'href="https://www.johnsy.com/blog/newest/"'
+  end
+
+  def test_shows_each_post_date_in_machine_and_readable_form
+    html = render([post("Dated", "/blog/dated/", date: "2026-11-07")])
+
+    assert_includes html, '<time datetime="2026-11-07">7 Nov 2026</time>'
   end
 
   def test_limits_to_five_posts_by_default
