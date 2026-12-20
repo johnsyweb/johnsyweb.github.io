@@ -73,7 +73,7 @@ end
 desc "Run Ruby unit tests for scripts/lib"
 task :test_ruby do
   Dir["scripts/lib/*_test.rb"].sort.each do |path|
-    mise_sh("ruby #{path.shellescape}") || abort("#{path} failed")
+    mise_sh("bundle exec ruby #{path.shellescape}") || abort("#{path} failed")
   end
 end
 
