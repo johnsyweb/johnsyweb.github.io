@@ -3,6 +3,8 @@
 require "liquid"
 require "minitest/autorun"
 
+Warning[:deprecated] = false
+
 # Covers the footer "Latest posts" include rendered with plain Liquid.
 class LatestPostsIncludeTest < Minitest::Test
   INCLUDE_PATH = File.expand_path("../../_includes/latest-posts.html", __dir__)
