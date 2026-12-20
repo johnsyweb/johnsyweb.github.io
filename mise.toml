@@ -3,6 +3,10 @@ ruby = "3.4.13"
 node = "25.2.1"
 python = "3.15.3"
 aube = "2.11.3"
+hk = "2.18.0"
+
+[env]
+HK_MISE = "1"
 
 [tasks.bootstrap]
 description = "Install development dependencies for Ruby, Node/aube, and Python"
@@ -27,3 +31,8 @@ file = "script/update-deps"
 [tasks.cibuild]
 description = "Run the merge-gate checks: install, unit tests and a production build"
 file = "script/cibuild"
+
+
+[tasks.setup]
+description = "Set up the project after a fresh clone, including git hooks"
+file = "script/setup"
