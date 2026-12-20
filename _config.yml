@@ -73,14 +73,18 @@ exclude:
   - .tool-versions
   - aube-lock.yaml
   - aube-workspace.yaml
+  - config/
   - docs/
+  - eslint.config.js
   - "Gemfile*"
   - LICENSE
   - mise.toml
   - node_modules/
   - "package*.json"
+  - Rakefile
   - README.md
   - requirements.txt
+  - script/
   - scripts/
   - tmp/
   - vendor/
