@@ -28,6 +28,8 @@ _site/
 aube-lock.yaml
 events.json
 Gemfile.lock
+# Rewritten by scripts/update_readme.rb in CI, between its TOC markers
+README.md
 node_modules/
 tmp/
 vendor/
