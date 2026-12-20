@@ -108,6 +108,20 @@ not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
 The home page lists the six latest posts, and `/blog/archive/` lists every
 indexable post by year, so crawlers have a direct link to each one.
 
+### Dependency updates
+
+Node packages are managed with [aube](https://aube.jdx.dev) (`aube-lock.yaml`, with paranoid settings and a seven-day cooling period in `aube-workspace.yaml`). Python packages are pinned in `requirements.txt` and Ruby gems in `Gemfile.lock`.
+
+[Renovate](https://docs.renovatebot.com/) opens the update pull requests using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, and this repository is listed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). On Renovate branches the `aube-lock` workflow regenerates `aube-lock.yaml`, runs `./script/cibuild` and publishes the `renovate-verify` check. Pull requests from anywhere else get `renovate-verify` from the CI workflow once the required jobs pass. See [ADR 0001](docs/adr/0001-aube-and-renovate.md).
+
+Useful tasks:
+
+```bash
+mise run cibuild      # the merge-gate checks: install, unit tests, production build
+mise run update       # refresh tools and dependencies after git pull
+mise run update-deps  # show outdated Node packages and bump within package.json ranges
+```
+
 ### Git hooks
 
 Enable the repository-managed hooks path once per clone:

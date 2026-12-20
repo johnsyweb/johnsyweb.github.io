@@ -337,8 +337,8 @@ task :validate_feeds => :build do
     raise "feedvalidator src directory not found after cloning. Expected at: #{feedvalidator_src}" unless File.directory?(feedvalidator_src)
 
     # Install required Python dependencies
-    puts "Installing Python dependencies (html5lib)..."
-    install_output = `python3 -m pip install --user html5lib 2>&1`
+    puts "Installing Python dependencies..."
+    install_output = `python3 -m pip install --user -r requirements.txt 2>&1`
     unless $CHILD_STATUS.success?
       puts "Warning: Failed to install html5lib: #{install_output}"
       puts "Feed validation may not work correctly without html5lib"

@@ -11,3 +11,19 @@ run = "./script/bootstrap"
 [tasks.server]
 description = "Run the local development server with JS/CSS watchers"
 run = "./script/server"
+
+[tasks.ci-install]
+description = "Frozen dependency install for CI (Ruby gems and Node packages)"
+file = "script/ci-install"
+
+[tasks.update]
+description = "Refresh tools and dependencies after git pull"
+file = "script/update"
+
+[tasks.update-deps]
+description = "Show outdated Node packages and bump within package.json ranges (aube update)"
+file = "script/update-deps"
+
+[tasks.cibuild]
+description = "Run the merge-gate checks: install, unit tests and a production build"
+file = "script/cibuild"

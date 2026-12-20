@@ -68,20 +68,26 @@ hilighter: pygments
 exclude:
   - ".*"
   - ".*/"
-  - "Gemfile*"
-  - "package*.json"
-  - LICENSE
-  - README.md
-  - mise.toml
+  - .lighthouseci/
+  - .lighthouserc*.json
   - .tool-versions
+  - aube-lock.yaml
+  - aube-workspace.yaml
+  - config/
+  - docs/
+  - eslint.config.js
+  - "Gemfile*"
+  - LICENSE
+  - mise.toml
   - node_modules/
+  - "package*.json"
+  - Rakefile
+  - README.md
+  - requirements.txt
+  - script/
   - scripts/
   - tmp/
   - vendor/
-  - .lighthouseci/
-  - .lighthouserc*.json
-  - aube-lock.yaml
-  - aube-workspace.yaml
 
 plugins:
   - jekyll-paginate

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Frozen dependency install for CI (Ruby gems and Node packages)"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+bundle config set path vendor/bundle
+bundle install --jobs 4 --retry 3
+aube ci
