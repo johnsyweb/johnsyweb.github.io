@@ -1,6 +1,8 @@
 ---
 layout: post
 title: Target $2,000!
+redirect_from:
+- "/blog/2009/02/26/target-$2-000/"
 ---
 
 Dear all,
