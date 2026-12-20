@@ -1,6 +1,11 @@
 source "https://rubygems.org"
 
-gem "github-pages"
+gem "jekyll", "~> 3.10"
+gem "jekyll-paginate"
+gem "jekyll-redirect-from"
+gem "jekyll-sitemap"
+gem "jemoji"
+gem "kramdown-parser-gfm"
 group :development do
   gem "rake"
   gem "rubocop", group: :development
