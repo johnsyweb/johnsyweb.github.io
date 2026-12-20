@@ -92,9 +92,9 @@ Pages that should not appear in Google are kept out of `sitemap.xml`:
 
 - Archive pages beyond the first (`/blog/page2/` onwards) are `noindex,follow`
   and are excluded from the sitemap (`_plugins/paginated_archive_sitemap.rb`).
-- Posts under 100 words are `noindex` and excluded from the sitemap
-  (`_plugins/thin_post_enforcement.rb`, limit in `scripts/lib/thin_post.rb`).
-  Set `noindex: false` in a post's front matter to keep a short post indexed.
+- Posts under about 100 words (and anything else not worth indexing) carry
+  `noindex: true` and `sitemap: false` in their front matter. Add both to a
+  new short post by hand; the indexability check below catches a mismatch.
 - `redirect_from` stubs are `noindex`. Link to a post's current URL, never to a
   redirecting one, and avoid `+`, `$` and spaces in post slugs.
 

@@ -1,11 +1,9 @@
 ---
 layout: post
 title: Australia
+noindex: true
+sitemap: false
 ---
-
-
-
-
 <a href="https://www.flickr.com/photos/johnsyweb/76062391/" title="Photo Sharing"><img src="https://static.flickr.com/6/76062391_c0c73d8146_m.jpg" width="240" height="180" alt="DSC02141" /></a>
 
 

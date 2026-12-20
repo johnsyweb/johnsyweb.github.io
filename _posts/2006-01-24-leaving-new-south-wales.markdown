@@ -2,10 +2,9 @@
 layout: post
 title: Leaving New South Wales
 description: The one where we were about to re-enter the Zone of Unpredictable Connectivity upon leaving New South Wales on our big road trip.
+noindex: true
+sitemap: false
 ---
-
-
-
 > &quot;We are about to re-enter the Zone of Unpredictable Connectivity&quot;
 
 ...wrote [Plurp](https://www.stevewhite.org/log/current/), which pretty much sums

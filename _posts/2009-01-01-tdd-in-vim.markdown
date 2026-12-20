@@ -1,10 +1,9 @@
 ---
 layout: post
 title: TDD in Vim
+noindex: true
+sitemap: false
 ---
-
-
-
 Happy new year, folks!
 
 

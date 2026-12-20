@@ -1,11 +1,9 @@
 ---
 layout: post
 title: Happy New Year
+noindex: true
+sitemap: false
 ---
-
-
-
-
 Well, it's well past midnight here, so I thought I'd take the opportunity to
 wish you all a very happy, healthy and prosperous 2008.
 
