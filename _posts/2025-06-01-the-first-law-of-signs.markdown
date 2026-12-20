@@ -3,9 +3,10 @@ layout: post
 categories: 
     - observational humour
 title: The First Law of Signs
-date: 2025-06-01 22:45:34
+date: '2025-06-01 22:45:34 +0000'
+noindex: true
+sitemap: false
 ---
-
 ![A "Do not spit" sign painted on a tiled wall beneath Flinders Street Station][do-not-spit]
 
 >A "Do not do The Thing" sign serves as a direct consequence of an individual engaging in The Thing.

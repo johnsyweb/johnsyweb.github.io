@@ -2,9 +2,10 @@
 layout: post
 category: life
 title: Better to Light a Candle Than to Curse the Darkness
-date: 2022-03-12  0:50:24
+date: '2022-03-12 00:50:24 +0000'
+noindex: true
+sitemap: false
 ---
-
 I've been enjoying [Tim Ferris'](https://tim.blog/) [5-Bullet
 Friday](https://go.tim.blog/5-bullet-friday-1/) newsletter for the past couple
 of years (thanks to [Jacob](https://jacobbednarz.com/) for the introduction).

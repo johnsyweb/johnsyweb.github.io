@@ -3,11 +3,12 @@ layout: post
 categories:
     - snark
 title: 2026 FIFA World Cup
-date: '2026-06-26  4:53:14'
-updated_at: '2026-06-28 11:24:18'
+date: '2026-06-26 04:53:14 +0000'
+updated_at: '2026-06-28 11:24:18 +0000'
 redirect_from: /l/fifa26
+noindex: true
+sitemap: false
 ---
-
 Of all the FIFA World Cups I've not cared about, this is the one I have not
 cared about the most.
 

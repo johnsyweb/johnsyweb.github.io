@@ -59,6 +59,9 @@ jobs:
       - name: Optimize blog post images to WebP
         run: pnpm run build:images
 
+      - name: Run Ruby unit tests
+        run: bundle exec rake test_ruby
+
       - name: Run build and pre-checks
         env:
           SKIP_IMAGE_OPTIMIZATION: "true"
@@ -202,6 +205,9 @@ jobs:
           # Flip to error after duplicate meta descriptions are cleared (see scripts/seo-audit.mjs).
           SEO_DESC_DUP_SEVERITY: warn
         run: node scripts/seo-audit.mjs
+
+      - name: Check indexability
+        run: ruby scripts/validate_indexability.rb
 
   check-external-links:
     runs-on: ubuntu-latest

@@ -1,8 +1,9 @@
 ---
 layout: post
 title: Understandable
+noindex: true
+sitemap: false
 ---
-
 One of my favourite sections of [I'm Sorry I Haven't a
 Clue](https://www.bbc.co.uk/radio4/comedy/clue.shtml) is the [Uxbridge English
 Dictionary](https://www.amazon.co.uk/Uxbridge-English-Dictionary-Sorry-Havent/dp/0007203373),

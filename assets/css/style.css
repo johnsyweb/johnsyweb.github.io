@@ -449,6 +449,44 @@ h3 {
   padding: 1rem 10px;
 }
 
+.latest-posts ul,
+.utility-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.latest-posts li {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.4rem 0;
+}
+
+.latest-posts time {
+  flex: none;
+  width: 6.5em;
+  font-size: 0.9em;
+}
+
+.utility-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.utility-thumb {
+  flex: none;
+  width: 96px;
+  height: auto;
+  border-radius: 3px;
+}
+
+.utility-row-text p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
 #content {
   max-width: 65ch;
   width: 100%;

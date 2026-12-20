@@ -1,0 +1,20 @@
+{% comment %}
+  Renders a compact utility row: thumbnail, linked title and purpose.
+  Usage: {% include utility-row.html card=card %}
+{% endcomment %}
+<li class="utility-row" data-utility-id="{{ include.card.id }}">
+  <img
+    class="utility-thumb"
+    src="/assets/images/webp/{{ include.card.id }}.webp"
+    srcset="/assets/images/webp/{{ include.card.id }}.webp 1x, /assets/images/webp/{{ include.card.id }}@2x.webp 2x"
+    width="289"
+    height="152"
+    alt=""
+    loading="lazy"
+  />
+  <div class="utility-row-text">
+    <a href="{{ include.card.url }}">{{ include.card.title }}</a>
+    <p>{{ include.card.purpose }}</p>
+  </div>
+  {% include utility-schema.html card=include.card %}
+</li>

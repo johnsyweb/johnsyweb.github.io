@@ -1,9 +1,9 @@
 ---
 layout: post
 title: Police Warning
+noindex: true
+sitemap: false
 ---
-
-
 I've just received the following SMS:
 
 > Msg from Vic Police:Extreme weather in Vic expected Mon night and Tues.High

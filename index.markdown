@@ -15,13 +15,19 @@ this is about it. Unless of course you count the stuff that can be found by
 following any of the links on this page. You are smart enough to figure that out
 without me telling you, though.
 
-Here is a collection of utitilies I've built for myself, which I share here for others to use and enjoy.
+{% include latest-posts.html limit=6 %}
 
-<div class="utility-grid">
+Or [browse every post by year](/blog/archive/).
+
+## Utilities
+
+Here is a collection of utilities I've built for myself, which I share here for others to use and enjoy.
+
+<ul class="utility-list">
   {% for microsite in site.data.microsites.microsites %}
-    {% include utility-card.html card=microsite %}
+    {% include utility-row.html card=microsite %}
   {% endfor %}
-</div>
+</ul>
 
 If you didn't find what you were looking for then I'm sorry. You could always 
 [drop me a line](/contact) and then I can tell you why you didn't

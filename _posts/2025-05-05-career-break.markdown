@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Taking a career break
-date: 2025-05-05
+date: '2025-05-05 00:00:00 +0000'
 categories:
  - personal
  - careerbreak
@@ -46,4 +46,4 @@ I hope so. I expect the workplace will look quite different in twelve months' ti
 
 <!-- Links -->
 
-[ABC News Article]: /bit.ly/notparkrun
+[ABC News Article]: https://www.abc.net.au/news/2020-12-19/people-turn-up-to-parkrun-for-the-community-not-the-running/12990964

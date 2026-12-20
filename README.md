@@ -36,6 +36,12 @@ The full test suite is `rake test` (build, HTML/feed validation, Lighthouse styl
 mise exec -- rake test
 ```
 
+Ruby helpers under `scripts/lib/` have Minitest unit tests (run as part of `rake test`):
+
+```bash
+mise exec -- rake test_ruby
+```
+
 Node helpers under `scripts/lib/` have unit tests:
 
 ```bash
@@ -80,6 +86,28 @@ date: '2026-11-14 09:45:00 +0000'
 Generate a stamp with `date -u '+%Y-%m-%d %H:%M:%S +0000'`, or use
 `mise exec -- rake "write[Post title]"` which writes UTC automatically.
 
+### Search indexing
+
+Pages that should not appear in Google are kept out of `sitemap.xml`:
+
+- Archive pages beyond the first (`/blog/page2/` onwards) are `noindex,follow`
+  and are excluded from the sitemap (`_plugins/paginated_archive_sitemap.rb`).
+- Posts under about 100 words (and anything else not worth indexing) carry
+  `noindex: true` and `sitemap: false` in their front matter. Add both to a
+  new short post by hand; the indexability check below catches a mismatch.
+- `redirect_from` stubs are `noindex`. Link to a post's current URL, never to a
+  redirecting one, and avoid `+`, `$` and spaces in post slugs.
+
+`scripts/validate_indexability.rb` (part of `rake test` and the CI SEO job)
+fails when the built site lists a `noindex` page or redirect stub in the
+sitemap, or when a page links to a redirect stub.
+
+After publishing a post, open Google Search Console, inspect the new URL and
+choose **Request indexing** (about 10 requests a day are allowed). Google does
+not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
+The home page lists the six latest posts, and `/blog/archive/` lists every
+indexable post by year, so crawlers have a direct link to each one.
+
 ### Git hooks
 
 Enable the repository-managed hooks path once per clone:
@@ -101,7 +129,7 @@ The blog exposes **RSS 2.0** at **`/rss.xml`** (canonical) and **`/feed.xml`** (
 
 ## Microsites Showcase
 
-The homepage features a showcase of microsites, similar to the parkrun utilities page. Microsites are configured in `_data/microsites.yml` and displayed using the `utility-card.html` include.
+The homepage features a showcase of microsites, similar to the parkrun utilities page. Microsites are configured in `_data/microsites.yml` and displayed as compact rows using the `utility-row.html` include (the parkrun utilities page uses `utility-card.html`).
 
 ### Adding a New Microsite
 
