@@ -4,7 +4,7 @@ categories:
   - books
 date: '2026-11-15 00:02:08 +0000'
 updated_at:
-description: "Why I'm rereading Allen Levi's Theo of Golden before book club: a page-turner about kindness, art, and coffee!"
+description: "Why I'm rereading Allen Levi's Theo of Golden before book club: a page-turner about kindness, art, and coffee, with a mystery behind its quiet hero."
 book_title: Theo of Golden
 book_author: Allen Levi
 author_url: https://www.allenlevi.com/the-book
