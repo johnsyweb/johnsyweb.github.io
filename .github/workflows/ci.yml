@@ -9,7 +9,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: "0 3 * * *"
+    - cron: '0 3 * * *'
 
 jobs:
   test:
@@ -64,7 +64,7 @@ jobs:
 
       - name: Run build and pre-checks
         env:
-          SKIP_IMAGE_OPTIMIZATION: "true"
+          SKIP_IMAGE_OPTIMIZATION: 'true'
         run: bundle exec rake build
 
       - name: Upload build artifacts
@@ -358,8 +358,8 @@ jobs:
 
       - name: Run Lighthouse CI (light) + annotate
         env:
-          SKIP_IMAGE_OPTIMIZATION: "true"
-          SKIP_BUILD: "true"
+          SKIP_IMAGE_OPTIMIZATION: 'true'
+          SKIP_BUILD: 'true'
         run: |
           set +e
           bundle exec rake lighthouse_styles_light
@@ -413,8 +413,8 @@ jobs:
 
       - name: Run Lighthouse CI (dark) + annotate
         env:
-          SKIP_IMAGE_OPTIMIZATION: "true"
-          SKIP_BUILD: "true"
+          SKIP_IMAGE_OPTIMIZATION: 'true'
+          SKIP_BUILD: 'true'
         run: |
           set +e
           bundle exec rake lighthouse_styles_dark
@@ -618,7 +618,7 @@ jobs:
 
       - name: Rebuild Jekyll site with updated search index
         env:
-          SKIP_IMAGE_OPTIMIZATION: "true"
+          SKIP_IMAGE_OPTIMIZATION: 'true'
         run: bundle exec rake build
 
       - name: Publish IndexNow key file in site root

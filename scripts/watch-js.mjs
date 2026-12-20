@@ -12,7 +12,7 @@ const jsFiles = [
   'assets/js/blog-entry-flash.js',
   'assets/js/mobile-menu.js',
   'assets/js/search.js',
-  'blog-entry-sw.js'
+  'blog-entry-sw.js',
 ];
 
 const minifyJS = (file) => {
@@ -20,7 +20,7 @@ const minifyJS = (file) => {
   try {
     execSync(`aube exec terser ${file} --compress --mangle -o ${minFile}`, {
       cwd: projectRoot,
-      stdio: 'inherit'
+      stdio: 'inherit',
     });
     console.log(`✓ Minified ${file} → ${minFile}`);
   } catch (error) {
@@ -32,10 +32,10 @@ console.log('👀 Watching JavaScript files for changes...');
 
 jsFiles.forEach((file) => {
   const fullPath = join(projectRoot, file);
-  
+
   // Initial minification
   minifyJS(file);
-  
+
   // Watch for changes
   watch(fullPath, (eventType) => {
     if (eventType === 'change') {
@@ -43,7 +43,7 @@ jsFiles.forEach((file) => {
       minifyJS(file);
     }
   });
-  
+
   console.log(`  Watching: ${file}`);
 });
 

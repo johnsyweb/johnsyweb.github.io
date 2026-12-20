@@ -5,18 +5,18 @@ utilities:
     image: https://www.johnsy.com/foretoken/og-image.png
     image_width: 1200
     image_height: 630
-    image_alt: "Foretoken - parkrun Finish Token Generator"
-    image_title: "Screenshot of Foretoken finish token generator showing token preview"
-    description: "Generate parkrun finish tokens for scanning when events run out of physical tokens. Supports both 1D and 2D QR codes."
-    purpose: "Generate finish tokens when physical tokens run out"
+    image_alt: 'Foretoken - parkrun Finish Token Generator'
+    image_title: 'Screenshot of Foretoken finish token generator showing token preview'
+    description: 'Generate parkrun finish tokens for scanning when events run out of physical tokens. Supports both 1D and 2D QR codes.'
+    purpose: 'Generate finish tokens when physical tokens run out'
     features:
       - 1D and 2D QR code support
       - Printable format
       - Mobile optimised
     seo:
-      keywords: "parkrun finish token, QR code generator, token printing, finish scanning, parkrun equipment"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun event organisers and volunteers"
+      keywords: 'parkrun finish token, QR code generator, token printing, finish scanning, parkrun equipment'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun event organisers and volunteers'
 
   - id: finish-funnel
     title: Finish Funnel
@@ -24,18 +24,18 @@ utilities:
     image: https://www.johnsy.com/finish-funnel/images/screenshot.png
     image_width: 1090
     image_height: 1004
-    image_alt: "Finish Funnel - size a parkrun finish funnel for orderly token handover"
-    image_title: "Screenshot of Finish Funnel showing queue depth chart and finish funnel column on a parkrun results page"
-    description: "Size a parkrun finish funnel from your event results page. Model finisher arrivals and Finish Token handover to plan lane length and count, read peak queue metrics, and brief your team on the day."
-    purpose: "Plan finish funnel layout for orderly token handover"
+    image_alt: 'Finish Funnel - size a parkrun finish funnel for orderly token handover'
+    image_title: 'Screenshot of Finish Funnel showing queue depth chart and finish funnel column on a parkrun results page'
+    description: 'Size a parkrun finish funnel from your event results page. Model finisher arrivals and Finish Token handover to plan lane length and count, read peak queue metrics, and brief your team on the day.'
+    purpose: 'Plan finish funnel layout for orderly token handover'
     features:
       - Results-page userscript
       - Queue depth simulation
       - Multi-lane layout planning
     seo:
-      keywords: "parkrun finish funnel, finish token handover, parkrun volunteers, queue depth, event results, userscript"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun event organisers and Finish Token volunteers"
+      keywords: 'parkrun finish funnel, finish token handover, parkrun volunteers, queue depth, event results, userscript'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun event organisers and Finish Token volunteers'
 
   - id: eventuate
     title: Eventuate
@@ -43,18 +43,18 @@ utilities:
     image: https://www.johnsy.com/eventuate/images/eventuate-social-preview.png
     image_width: 1200
     image_height: 630
-    image_alt: "A tool for parkrun report writers"
-    image_title: "Screenshot of Eventuate showing event statistics and milestone tracking"
-    description: "Extract parkrun event data for report writing. Generate summaries, milestone celebrations, volunteer acknowledgments, and community statistics automatically from parkrun results pages."
-    purpose: "Streamline parkrun report writing"
+    image_alt: 'A tool for parkrun report writers'
+    image_title: 'Screenshot of Eventuate showing event statistics and milestone tracking'
+    description: 'Extract parkrun event data for report writing. Generate summaries, milestone celebrations, volunteer acknowledgments, and community statistics automatically from parkrun results pages.'
+    purpose: 'Streamline parkrun report writing'
     features:
       - Event summaries
       - Milestone tracking
       - Volunteer stats
     seo:
-      keywords: "parkrun report writer, event data extraction, parkrun statistics, volunteer recognition, community insights"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun report writers and event organisers"
+      keywords: 'parkrun report writer, event data extraction, parkrun statistics, volunteer recognition, community insights'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun report writers and event organisers'
 
   - id: crashcourse
     title: Crash Course Simulator
@@ -62,18 +62,18 @@ utilities:
     image: https://www.johnsy.com/crashcourse/og-image-with-course.png
     image_width: 1200
     image_height: 630
-    image_alt: "Crash Course Simulator - GPS Course Planning & Simulation"
-    image_title: "Screenshot of Crash Course Simulator showing GPS course planning interface"
-    description: "Plan, edit, and simulate GPS courses with our powerful course simulator. Import GPX files, edit waypoints, and export your courses with full metadata support."
-    purpose: "GPS course planning and simulation"
+    image_alt: 'Crash Course Simulator - GPS Course Planning & Simulation'
+    image_title: 'Screenshot of Crash Course Simulator showing GPS course planning interface'
+    description: 'Plan, edit, and simulate GPS courses with our powerful course simulator. Import GPX files, edit waypoints, and export your courses with full metadata support.'
+    purpose: 'GPS course planning and simulation'
     features:
       - GPX import/export
       - Waypoint editing
       - Course simulation
     seo:
-      keywords: "GPS course planning, parkrun course simulator, GPX editor, waypoint management, course design"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun course planners and route designers"
+      keywords: 'GPS course planning, parkrun course simulator, GPX editor, waypoint management, course design'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun course planners and route designers'
 
   - id: userscripts
     title: parkrun Userscripts
@@ -81,18 +81,18 @@ utilities:
     image: https://www.johnsy.com/tampermonkey-parkrun/images/alphabet-challenge.png
     image_width: 1200
     image_height: 630
-    image_alt: "parkrun Userscripts - Enhance your parkrun experience"
-    image_title: "Screenshot of parkrun Userscripts showing the alphabet challenge"
-    description: "A collection of userscripts that enhance parkrun pages with additional statistics, visualisations, and challenges for parkrun participants."
-    purpose: "Enhance parkrun page analysis"
+    image_alt: 'parkrun Userscripts - Enhance your parkrun experience'
+    image_title: 'Screenshot of parkrun Userscripts showing the alphabet challenge'
+    description: 'A collection of userscripts that enhance parkrun pages with additional statistics, visualisations, and challenges for parkrun participants.'
+    purpose: 'Enhance parkrun page analysis'
     features:
       - Alphabet challenge
       - Position bingo
       - Walker analysis
     seo:
-      keywords: "parkrun userscripts, Tampermonkey, parkrun stats, alphabet challenge, parkrun tools"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun participants and enthusiasts"
+      keywords: 'parkrun userscripts, Tampermonkey, parkrun stats, alphabet challenge, parkrun tools'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun participants and enthusiasts'
 
   - id: ambassy
     title: Ambassy
@@ -100,18 +100,18 @@ utilities:
     image: https://www.johnsy.com/ambassy/ambassy-social-preview.png
     image_width: 1200
     image_height: 630
-    image_alt: "Ambassy - A tool for parkrun ambassadors"
-    image_title: "Screenshot of Ambassy showing event allocation map with Voronoi territories"
-    description: "A tool for parkrun Regional Event Ambassadors (REAs) to visualise and manage event allocations. Upload CSV files to display events on a map with Voronoi territories showing Regional Event Ambassador support areas."
-    purpose: "Visualise and manage Event Ambassador allocations"
+    image_alt: 'Ambassy - A tool for parkrun ambassadors'
+    image_title: 'Screenshot of Ambassy showing event allocation map with Voronoi territories'
+    description: 'A tool for parkrun Regional Event Ambassadors (REAs) to visualise and manage event allocations. Upload CSV files to display events on a map with Voronoi territories showing Regional Event Ambassador support areas.'
+    purpose: 'Visualise and manage Event Ambassador allocations'
     features:
       - Map visualisation
       - Voronoi layers
       - CSV import
     seo:
-      keywords: "parkrun ambassador, event allocation, Voronoi map, regional event ambassador, event management"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun Regional Event Ambassadors"
+      keywords: 'parkrun ambassador, event allocation, Voronoi map, regional event ambassador, event management'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun Regional Event Ambassadors'
 
   - id: parkrun-by-public-transport
     title: parkrun by Public Transport
@@ -119,18 +119,18 @@ utilities:
     image: https://www.johnsy.com/parkrun-by-public-transport/screenshot-desktop.png
     image_width: 1280
     image_height: 720
-    image_alt: "parkrun Events Near Public Transport in Victoria"
-    image_title: "Screenshot showing parkrun events near public transport on an interactive map"
-    description: "Find parkrun events near public transport in Victoria, Australia. Interactive map showing distances to metro trains, regional trains, trams, and bus stops. Filter by distance and transport mode to plan your sustainable parkrun journey."
-    purpose: "Find parkrun events accessible by public transport"
+    image_alt: 'parkrun Events Near Public Transport in Victoria'
+    image_title: 'Screenshot showing parkrun events near public transport on an interactive map'
+    description: 'Find parkrun events near public transport in Victoria, Australia. Interactive map showing distances to metro trains, regional trains, trams, and bus stops. Filter by distance and transport mode to plan your sustainable parkrun journey.'
+    purpose: 'Find parkrun events accessible by public transport'
     features:
       - Interactive map view
       - Distance filtering
       - Multiple transport modes
     seo:
-      keywords: "parkrun public transport, Victoria parkrun, sustainable travel, public transport access, parkrun journey planner"
-      schema_type: "SoftwareApplication"
-      audience: "parkrun participants in Victoria, Australia"
+      keywords: 'parkrun public transport, Victoria parkrun, sustainable travel, public transport access, parkrun journey planner'
+      schema_type: 'SoftwareApplication'
+      audience: 'parkrun participants in Victoria, Australia'
 
   - id: nominmaxable
     title: nominmaxable
@@ -138,15 +138,15 @@ utilities:
     image: https://www.johnsy.com/nominmaxable/nominmaxable-social-preview.png
     image_width: 1200
     image_height: 630
-    image_alt: "nominmaxable showing per-country longest and shortest parkrun full event name tables"
-    image_title: "Screenshot of nominmaxable showing longest and shortest full event names by series and country"
-    description: "Explore longest and shortest parkrun full event names by series and country. Data is cached in your browser for seven days."
+    image_alt: 'nominmaxable showing per-country longest and shortest parkrun full event name tables'
+    image_title: 'Screenshot of nominmaxable showing longest and shortest full event names by series and country'
+    description: 'Explore longest and shortest parkrun full event names by series and country. Data is cached in your browser for seven days.'
     purpose: "Find shortest and longest full event names from parkrun's public listing"
     features:
       - Grouped by event series and country
       - Character-count analysis
       - Public listing data, cached in the browser for seven days
     seo:
-      keywords: "parkrun full event name, parkrun events, parkrun utilities, volunteer tools, event name length, johnsy.com"
-      schema_type: "WebApplication"
-      audience: "parkrun volunteers and enthusiasts"
+      keywords: 'parkrun full event name, parkrun events, parkrun utilities, volunteer tools, event name length, johnsy.com'
+      schema_type: 'WebApplication'
+      audience: 'parkrun volunteers and enthusiasts'

@@ -10,7 +10,7 @@ const projectRoot = join(__dirname, '..');
 const cssFiles = [
   'assets/css/style.css',
   'assets/css/colors-light.css',
-  'assets/css/colors-dark.css'
+  'assets/css/colors-dark.css',
 ];
 
 const minifyCSS = (file) => {
@@ -18,7 +18,7 @@ const minifyCSS = (file) => {
   try {
     execSync(`aube exec cleancss -O2 --inline=none -o ${minFile} ${file}`, {
       cwd: projectRoot,
-      stdio: 'inherit'
+      stdio: 'inherit',
     });
     console.log(`✓ Minified ${file} → ${minFile}`);
   } catch (error) {
@@ -30,10 +30,10 @@ console.log('👀 Watching CSS files for changes...');
 
 cssFiles.forEach((file) => {
   const fullPath = join(projectRoot, file);
-  
+
   // Initial minification
   minifyCSS(file);
-  
+
   // Watch for changes
   watch(fullPath, (eventType) => {
     if (eventType === 'change') {
@@ -41,7 +41,7 @@ cssFiles.forEach((file) => {
       minifyCSS(file);
     }
   });
-  
+
   console.log(`  Watching: ${file}`);
 });
 

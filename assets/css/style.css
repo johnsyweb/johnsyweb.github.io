@@ -257,11 +257,7 @@ code {
 
 kbd {
   display: inline-block;
-  font-family:
-    "Atkinson Hyperlegible Mono",
-    Monaco,
-    Courier,
-    monospace;
+  font-family: "Atkinson Hyperlegible Mono", Monaco, Courier, monospace;
   font-size: 0.85em;
   font-size-adjust: 0.62;
   line-height: 1.25;
@@ -620,7 +616,7 @@ article .meta {
   .post-listing-content {
     flex-direction: column !important;
   }
-  
+
   .post-preview-image {
     width: 100%;
     max-height: 150px;
@@ -650,7 +646,11 @@ article .meta {
   align-items: center;
   padding: 12px 16px;
   border-radius: 8px;
-  background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, rgba(0,0,0,0.05) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.02) 0%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
   border-left: 4px solid;
   cursor: pointer;
   user-select: none;
@@ -680,7 +680,7 @@ article .meta {
   margin: 12px 0 0 0;
   padding: 12px 16px;
   border-radius: 0 0 8px 8px;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
@@ -715,7 +715,7 @@ article .meta {
   display: inline-block;
   padding: 1px 6px;
   border-radius: 3px;
-  background: rgba(0,0,0,0.08);
+  background: rgba(0, 0, 0, 0.08);
   font-size: 0.85em;
   text-transform: capitalize;
 }
@@ -930,53 +930,92 @@ img.center {
   padding: 6px 10px;
 }
 
-.highlight .c { font-style: italic; }
-.highlight .cm { font-style: italic; }
-.highlight .cp { font-style: italic; }
-.highlight .c1 { font-style: italic; }
-.highlight .cs { font-weight: bold; font-style: italic; }
-.highlight .k { font-weight: bold; }
-.highlight .o { font-weight: bold; }
-.highlight .ow { font-weight: bold; }
-.highlight .kd { font-weight: bold; }
-.highlight .kn { font-weight: bold; }
-.highlight .kp { font-weight: bold; }
-.highlight .kr { font-weight: bold; }
-.highlight .kt { font-weight: bold; }
-.highlight .nb { font-weight: bold; }
-.highlight .nc { font-weight: bold; }
-.highlight .ne { font-weight: bold; }
-.highlight .nf { font-weight: bold; }
-.highlight .nt { font-weight: bold; }
-.highlight .bp { font-weight: bold; }
+.highlight .c {
+  font-style: italic;
+}
+.highlight .cm {
+  font-style: italic;
+}
+.highlight .cp {
+  font-style: italic;
+}
+.highlight .c1 {
+  font-style: italic;
+}
+.highlight .cs {
+  font-weight: bold;
+  font-style: italic;
+}
+.highlight .k {
+  font-weight: bold;
+}
+.highlight .o {
+  font-weight: bold;
+}
+.highlight .ow {
+  font-weight: bold;
+}
+.highlight .kd {
+  font-weight: bold;
+}
+.highlight .kn {
+  font-weight: bold;
+}
+.highlight .kp {
+  font-weight: bold;
+}
+.highlight .kr {
+  font-weight: bold;
+}
+.highlight .kt {
+  font-weight: bold;
+}
+.highlight .nb {
+  font-weight: bold;
+}
+.highlight .nc {
+  font-weight: bold;
+}
+.highlight .ne {
+  font-weight: bold;
+}
+.highlight .nf {
+  font-weight: bold;
+}
+.highlight .nt {
+  font-weight: bold;
+}
+.highlight .bp {
+  font-weight: bold;
+}
 
 a:hover {
-  background-color: #E3F2FD;
-  border-color: #90CAF9;
+  background-color: #e3f2fd;
+  border-color: #90caf9;
 }
 
 h1 a:hover {
-  background-color: #E3F2FD;
-  border-color: #E3F2FD;
+  background-color: #e3f2fd;
+  border-color: #e3f2fd;
 }
 
 #sidebar a:hover {
-  background-color: #E3F2FD;
+  background-color: #e3f2fd;
 }
 
 @media (prefers-color-scheme: dark) {
   a:hover {
-    background-color: #1E1E1E;
-    border-color: #42A5F5;
+    background-color: #1e1e1e;
+    border-color: #42a5f5;
   }
 
   h1 a:hover {
-    background-color: #1E1E1E;
-    border-color: #1E1E1E;
+    background-color: #1e1e1e;
+    border-color: #1e1e1e;
   }
 
   #sidebar a:hover {
-    background-color: #1E1E1E;
+    background-color: #1e1e1e;
   }
 
   kbd {
@@ -1002,10 +1041,10 @@ h1 a:hover {
 #pagefind-search form,
 .pagefind-ui form,
 .pagefind-search form {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
   position: relative;
 }
 
@@ -1013,12 +1052,12 @@ h1 a:hover {
 .pagefind-ui input,
 .pagefind-search input {
   padding: 10px;
-	font-size: 16px;
-	border: 1px solid;
-	border-radius: 4px;
-	font-family: "Atkinson Hyperlegible", sans-serif;
-	flex: 1;
-	min-width: 200px;
+  font-size: 16px;
+  border: 1px solid;
+  border-radius: 4px;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  flex: 1;
+  min-width: 200px;
 }
 
 #pagefind-search form::before,
@@ -1030,16 +1069,16 @@ h1 a:hover {
 #pagefind-search button,
 .pagefind-ui button,
 .pagefind-search button {
-	padding: 10px 16px;
-	font-size: 16px;
-	border: 1px solid;
-	border-radius: 4px;
-	cursor: pointer;
-	font-family: "Atkinson Hyperlegible", sans-serif;
-	white-space: nowrap;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+  padding: 10px 16px;
+  font-size: 16px;
+  border: 1px solid;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pagefind-ui .pagefind-ui__drawer {

@@ -33,7 +33,7 @@ function runConvertAll() {
 
   const child = spawn('node', ['scripts/convert-to-webp.mjs', 'all'], {
     cwd: ROOT,
-    stdio: 'inherit'
+    stdio: 'inherit',
   });
 
   child.on('close', () => {

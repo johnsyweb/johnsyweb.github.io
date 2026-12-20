@@ -14,7 +14,7 @@ test('creates missing assets/images/utilities so fs.watch can attach', async () 
 
     assert.deepEqual(
       resolved.map(({ dir }) => dir),
-      ['images', 'assets/images/utilities']
+      ['images', 'assets/images/utilities'],
     );
     await access(join(root, 'assets/images/utilities'));
   } finally {

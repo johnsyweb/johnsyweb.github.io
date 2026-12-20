@@ -2,7 +2,7 @@
  * Mobile Menu - Vanilla JavaScript replacement for jQuery mobileMenu plugin
  * Converts navigation <ul> to <select> dropdown on mobile devices
  */
-(function() {
+(function () {
   'use strict';
 
   function initKeyboardNavigation(navUl) {
@@ -14,7 +14,7 @@
 
     function applyRoles() {
       const links = navUl.querySelectorAll('a');
-      links.forEach(function(link) {
+      links.forEach(function (link) {
         link.setAttribute('role', 'menuitem');
         if (link.parentElement) {
           link.parentElement.setAttribute('role', 'none');
@@ -28,10 +28,13 @@
 
     applyRoles();
 
-    navUl.addEventListener('keydown', function(event) {
+    navUl.addEventListener('keydown', function (event) {
       const target = event.target;
 
-      if (!(target instanceof HTMLElement) || target.tagName.toLowerCase() !== 'a') {
+      if (
+        !(target instanceof HTMLElement) ||
+        target.tagName.toLowerCase() !== 'a'
+      ) {
         return;
       }
 
@@ -74,7 +77,7 @@
     const switchWidth = options.switchWidth || 480;
     const topOptionText = options.topOptionText || 'Menu';
     const prependTo = options.prependTo || 'body';
-    
+
     let selectElement = null;
     let selectId = 'mobile-menu-' + Date.now();
 
@@ -102,7 +105,7 @@
 
       // Convert list items to options
       const listItems = navUl.querySelectorAll('li');
-      listItems.forEach(function(li) {
+      listItems.forEach(function (li) {
         const link = li.querySelector('a');
         if (link) {
           const option = document.createElement('option');
@@ -113,7 +116,7 @@
       });
 
       // Handle navigation
-      selectElement.addEventListener('change', function() {
+      selectElement.addEventListener('change', function () {
         const selectedUrl = this.value;
         if (selectedUrl) {
           window.location.href = selectedUrl;
@@ -154,23 +157,22 @@
 
     // Handle window resize
     let resizeTimeout;
-    window.addEventListener('resize', function() {
+    window.addEventListener('resize', function () {
       clearTimeout(resizeTimeout);
       resizeTimeout = setTimeout(updateMenu, 100);
     });
   }
 
   // Initialize when DOM is ready
-  window.addEventListener('DOMContentLoaded', function() {
+  window.addEventListener('DOMContentLoaded', function () {
     const navUl = document.querySelector('#sidebar nav ul');
     if (navUl) {
       createMobileMenu(navUl, {
         topOptionText: 'Menu',
         prependTo: '#sidebar nav',
-        switchWidth: 480
+        switchWidth: 480,
       });
       initKeyboardNavigation(navUl);
     }
   });
 })();
-

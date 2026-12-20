@@ -1,17 +1,17 @@
-const BLOG_PATHNAME = "/blog/";
+const BLOG_PATHNAME = '/blog/';
 
-self.addEventListener("install", (event) => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener('fetch', (event) => {
   const request = event.request;
 
-  if (request.mode !== "navigate") {
+  if (request.mode !== 'navigate') {
     return;
   }
 
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (!url.searchParams.has("entry")) {
+  if (!url.searchParams.has('entry')) {
     return;
   }
 
@@ -35,23 +35,23 @@ self.addEventListener("fetch", (event) => {
 
 async function handleLegacyEntryRequest(request, originalUrl) {
   const cleanUrl = new URL(originalUrl);
-  cleanUrl.searchParams.delete("entry");
+  cleanUrl.searchParams.delete('entry');
 
   try {
     const proxiedResponse = await fetch(cleanUrl.toString(), {
-      method: "GET",
+      method: 'GET',
       headers: request.headers,
-      credentials: "same-origin",
+      credentials: 'same-origin',
     });
 
     const body = await proxiedResponse.text();
     const headers = new Headers(proxiedResponse.headers);
-    headers.set("content-type", "text/html; charset=utf-8");
-    headers.set("x-entry-param-handled", "true");
+    headers.set('content-type', 'text/html; charset=utf-8');
+    headers.set('x-entry-param-handled', 'true');
 
     return new Response(body, {
       status: 410,
-      statusText: "Gone",
+      statusText: 'Gone',
       headers,
     });
   } catch (error) {
@@ -78,10 +78,10 @@ async function handleLegacyEntryRequest(request, originalUrl) {
 
     return new Response(message, {
       status: 410,
-      statusText: "Gone",
+      statusText: 'Gone',
       headers: {
-        "content-type": "text/html; charset=utf-8",
-        "x-entry-param-handled": "error-fallback",
+        'content-type': 'text/html; charset=utf-8',
+        'x-entry-param-handled': 'error-fallback',
       },
     });
   }

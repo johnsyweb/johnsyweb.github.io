@@ -24,7 +24,6 @@ curl -o assets/images/utilities/progression.png https://www.johnsy.com/progressi
 curl -o assets/images/utilities/speedtest-analysis.png https://www.johnsy.com/speedtest-analysis/screenshot.png
 ```
 
-
 ### 2. Convert and Resize to WebP (1x and 2x)
 
 The fetch-utility-images.mjs script now generates two WebP images for each utility:
@@ -41,22 +40,29 @@ aube run fetch:utility-images
 
 ### 3. Update Data Files
 
-
 No changes are needed to YAML for webp images; the card partial auto-generates the correct paths for 1x and 2x.
+
 ## Responsive Usage in Templates
 
 The utility card partial now uses `srcset` for responsive images:
 
 ```html
 <picture>
-  <source 
-    srcset="/assets/images/webp/[id].webp 1x, /assets/images/webp/[id]@2x.webp 2x"
+  <source
+    srcset="
+      /assets/images/webp/[id].webp    1x,
+      /assets/images/webp/[id]@2x.webp 2x
+    "
     type="image/webp"
   />
-  <img 
+  <img
     src="/assets/images/webp/[id].webp"
-    srcset="/assets/images/webp/[id].webp 1x, /assets/images/webp/[id]@2x.webp 2x"
-    width="289" height="152"
+    srcset="
+      /assets/images/webp/[id].webp    1x,
+      /assets/images/webp/[id]@2x.webp 2x
+    "
+    width="289"
+    height="152"
     alt="..."
     class="utility-preview"
     loading="lazy"
@@ -88,7 +94,6 @@ end
 ```
 
 ## Keeping Images Updated
-
 
 When you update a microsite's screenshot:
 
