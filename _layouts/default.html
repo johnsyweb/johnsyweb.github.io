@@ -22,7 +22,7 @@
     {% assign description_target_min_length = site.seo.description_target_min_length | default: 120 %}
     {% assign description_max_length = site.seo.description_max_length | default: 160 %}
     {% assign excerpt_source = page.excerpt | default: content | default: '' %}
-    {% assign excerpt_text = excerpt_source | strip_html | strip_newlines | replace: '  ', ' ' | replace: '  ', ' ' | strip %}
+    {% assign excerpt_text = excerpt_source | strip_html | newline_to_br | replace: '<br />', ' ' | strip_newlines | normalize_whitespace | strip %}
     {% assign explicit_description = page.description | default: '' | strip %}
     {% assign has_explicit_description = false %}
     {% if explicit_description != '' %}
