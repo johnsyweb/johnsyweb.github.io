@@ -43,14 +43,11 @@ const sourceArg = process.argv[2];
 const quality = parseInt(process.argv[3]) || DEFAULT_QUALITY;
 
 // Determine processing mode and source directories
-let sideBySideMode = true;
 let sourceDirs = [];
 
 if (sourceArg === 'all') {
   sourceDirs = [...SIDE_BY_SIDE_DIRS, ...CENTRALIZED_DIRS];
 } else if (sourceArg) {
-  // Check if provided directory should use side-by-side or centralized
-  sideBySideMode = SIDE_BY_SIDE_DIRS.includes(sourceArg);
   sourceDirs = [sourceArg];
 } else {
   // Default: process blog images side-by-side
