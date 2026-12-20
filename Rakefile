@@ -629,8 +629,8 @@ desc "Base build for local flow"
 task :base_build => :build
 
 # Prepare style page and incrementally rebuild to materialize _site/style-test/index.html
-desc "Prepare style page for Lighthouse (incremental rebuild)"
-task :prepare_lighthouse_style => :generate_style_test do
+desc "Prepare style page for Lighthouse (minify assets, incremental rebuild)"
+task :prepare_lighthouse_style => %i[generate_style_test minify_css minify_js] do
   mise_sh("bundle exec jekyll build --incremental")
 end
 
