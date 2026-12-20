@@ -105,7 +105,7 @@ sitemap, or when a page links to a redirect stub.
 After publishing a post, open Google Search Console, inspect the new URL and
 choose **Request indexing** (about 10 requests a day are allowed). Google does
 not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
-The home page lists the ten latest posts, and `/blog/archive/` lists every
+The home page lists the six latest posts, and `/blog/archive/` lists every
 indexable post by year, so crawlers have a direct link to each one.
 
 ### Git hooks
@@ -129,7 +129,7 @@ The blog exposes **RSS 2.0** at **`/rss.xml`** (canonical) and **`/feed.xml`** (
 
 ## Microsites Showcase
 
-The homepage features a showcase of microsites, similar to the parkrun utilities page. Microsites are configured in `_data/microsites.yml` and displayed using the `utility-card.html` include.
+The homepage features a showcase of microsites, similar to the parkrun utilities page. Microsites are configured in `_data/microsites.yml` and displayed as compact rows using the `utility-row.html` include (the parkrun utilities page uses `utility-card.html`).
 
 ### Adding a New Microsite
 
