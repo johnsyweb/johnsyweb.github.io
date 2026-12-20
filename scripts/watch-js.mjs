@@ -18,7 +18,7 @@ const jsFiles = [
 const minifyJS = (file) => {
   const minFile = file.replace('.js', '.min.js');
   try {
-    execSync(`pnpm exec terser ${file} --compress --mangle -o ${minFile}`, {
+    execSync(`aube exec terser ${file} --compress --mangle -o ${minFile}`, {
       cwd: projectRoot,
       stdio: 'inherit'
     });

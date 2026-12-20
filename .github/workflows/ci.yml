@@ -37,16 +37,16 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Install Node.js dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: aube ci
 
       - name: Install image optimization tools
         run: |
@@ -54,10 +54,10 @@ jobs:
           sudo apt-get install -y optipng jpegoptim webp
 
       - name: Fetch and optimize utility images
-        run: pnpm run update:utility-images
+        run: aube run update:utility-images
 
       - name: Optimize blog post images to WebP
-        run: pnpm run build:images
+        run: aube run build:images
 
       - name: Run Ruby unit tests
         run: bundle exec rake test_ruby
@@ -145,13 +145,13 @@ jobs:
         with:
           install: true
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Validate structured data in generated site
         run: bash scripts/validate-structured-data.sh
@@ -335,13 +335,13 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Run Lighthouse CI (light) + annotate
         env:
@@ -390,13 +390,13 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Run Lighthouse CI (dark) + annotate
         env:
@@ -443,13 +443,13 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Ensure scripts executable
         run: chmod +x scripts/update_search.sh
@@ -579,25 +579,25 @@ jobs:
           bundle config set path 'vendor/bundle'
           bundle install --jobs 4 --retry 3
 
-      - name: Cache pnpm store
+      - name: Cache aube store
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: .pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          path: ~/.local/share/aube/store
+          key: ${{ runner.os }}-aube-${{ hashFiles('**/aube-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-pnpm-
+            ${{ runner.os }}-aube-
 
       - name: Install Node.js dependencies
-        run: pnpm install --no-frozen-lockfile
+        run: aube ci
 
       - name: Install WebP tools for image optimization
         run: sudo apt-get install -y webp
 
       - name: Fetch and optimize utility images
-        run: pnpm run update:utility-images
+        run: aube run update:utility-images
 
       - name: Optimize blog post images to WebP
-        run: pnpm run build:images
+        run: aube run build:images
 
       - name: Rebuild Jekyll site with updated search index
         env:

@@ -6,14 +6,14 @@ A complete waste of cyberspace.
 
 ### Toolchain (mise)
 
-This project uses [mise](https://mise.jdx.dev) for Ruby, Node, and pnpm. Do not rely on system Ruby or Bundler.
+This project uses [mise](https://mise.jdx.dev) for Ruby, Node, and [aube](https://aube.jdx.dev) (the Node package manager; there is no pnpm or npm). Do not rely on system Ruby or Bundler.
 
 1. Install mise: <https://mise.jdx.dev>
 2. In this repo run: `mise run bootstrap`
 3. Start local development with: `mise run server`
-4. Use `mise exec -- rake …` for ad hoc tasks (or ensure your shell has `mise activate` so `rake` and `pnpm` come from mise).
+4. Use `mise exec -- rake …` for ad hoc tasks (or ensure your shell has `mise activate` so `rake` and `aube` come from mise).
 
-All Rake tasks run subshell commands (bundle, jekyll, pnpm, node, ruby) via `mise exec`, so builds and tests use the versions in `mise.toml`.
+All Rake tasks run subshell commands (bundle, jekyll, aube, node, ruby) via `mise exec`, so builds and tests use the versions in `mise.toml`.
 
 `mise run server` runs four processes:
 - **Initial image conversion**: Generates missing WebP assets before Jekyll starts
@@ -45,7 +45,7 @@ mise exec -- rake test_ruby
 Node helpers under `scripts/lib/` have unit tests:
 
 ```bash
-mise exec -- pnpm run test:scripts
+mise exec -- aube run test:scripts
 ```
 
 After a Jekyll build, you can run the SEO audit locally (same checks as the `validate-seo` CI job):

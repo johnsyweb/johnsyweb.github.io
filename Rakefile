@@ -158,12 +158,12 @@ end
 desc "Minify CSS assets for production"
 task :minify_css do
   ensure_mise!
-  raise "pnpm not found. Run 'mise install' to set up toolchain." unless mise_exec("pnpm", "--version")
+  raise "aube not found. Run 'mise install' to set up toolchain." unless mise_exec("aube", "--version")
 
   # Install dependencies if they are missing (cleancss comes from clean-css-cli)
   unless File.exist?("node_modules/.bin/cleancss")
     puts "Installing Node.js dependencies for minification..."
-    raise "Failed to install Node.js dependencies" unless mise_exec("pnpm", "install")
+    raise "Failed to install Node.js dependencies" unless mise_exec("aube", "install")
   end
 
   targets = {
@@ -173,19 +173,19 @@ task :minify_css do
   }
 
   targets.each do |source, destination|
-    mise_sh("pnpm exec cleancss -O2 --inline=none -o #{destination} #{source}")
+    mise_sh("aube exec cleancss -O2 --inline=none -o #{destination} #{source}")
   end
 end
 
 desc "Minify JavaScript assets for production"
 task :minify_js do
   ensure_mise!
-  raise "pnpm not found. Run 'mise install' to set up toolchain." unless mise_exec("pnpm", "--version")
+  raise "aube not found. Run 'mise install' to set up toolchain." unless mise_exec("aube", "--version")
 
   # Install dependencies if they are missing (terser)
   unless File.exist?("node_modules/.bin/terser")
     puts "Installing Node.js dependencies for minification..."
-    raise "Failed to install Node.js dependencies" unless mise_exec("pnpm", "install")
+    raise "Failed to install Node.js dependencies" unless mise_exec("aube", "install")
   end
 
   js_files = [
@@ -198,7 +198,7 @@ task :minify_js do
 
   js_files.each do |source|
     destination = source.sub(/\.js$/, ".min.js")
-    mise_sh("pnpm exec terser #{source} --compress --mangle -o #{destination}")
+    mise_sh("aube exec terser #{source} --compress --mangle -o #{destination}")
   end
 end
 
@@ -434,18 +434,18 @@ task :lighthouse_styles_light do
   end
 
   ensure_mise!
-  unless mise_exec("pnpm", "--version")
-    raise "pnpm not found. Run 'mise install' to set up toolchain."
+  unless mise_exec("aube", "--version")
+    raise "aube not found. Run 'mise install' to set up toolchain."
   end
 
   # Install dependencies if needed
   unless File.exist?("node_modules/@lhci")
     puts "Installing Lighthouse CI dependencies..."
-    raise "Failed to install Node.js dependencies" unless mise_exec("pnpm", "install")
+    raise "Failed to install Node.js dependencies" unless mise_exec("aube", "install")
   end
 
   puts "Running Lighthouse CI on style test page (LIGHT MODE)..."
-  raise "Lighthouse CI accessibility check failed (light mode) - color/font combinations do not meet WCAG standards" unless mise_exec("pnpm", "run", "lhci:styles:light")
+  raise "Lighthouse CI accessibility check failed (light mode) - color/font combinations do not meet WCAG standards" unless mise_exec("aube", "run", "lhci:styles:light")
 
   puts "✓ Light mode style accessibility checks passed!"
 end
@@ -460,18 +460,18 @@ task :lighthouse_styles_dark do
   end
 
   ensure_mise!
-  unless mise_exec("pnpm", "--version")
-    raise "pnpm not found. Run 'mise install' to set up toolchain."
+  unless mise_exec("aube", "--version")
+    raise "aube not found. Run 'mise install' to set up toolchain."
   end
 
   # Install dependencies if needed
   unless File.exist?("node_modules/@lhci")
     puts "Installing Lighthouse CI dependencies..."
-    raise "Failed to install Node.js dependencies" unless mise_exec("pnpm", "install")
+    raise "Failed to install Node.js dependencies" unless mise_exec("aube", "install")
   end
 
   puts "Running Lighthouse CI on style test page (DARK MODE)..."
-  raise "Lighthouse CI accessibility check failed (dark mode) - color/font combinations do not meet WCAG standards" unless mise_exec("pnpm", "run", "lhci:styles:dark")
+  raise "Lighthouse CI accessibility check failed (dark mode) - color/font combinations do not meet WCAG standards" unless mise_exec("aube", "run", "lhci:styles:dark")
 
   puts "✓ Dark mode style accessibility checks passed!"
 end
