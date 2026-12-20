@@ -86,6 +86,27 @@ date: '2026-11-14 09:45:00 +0000'
 Generate a stamp with `date -u '+%Y-%m-%d %H:%M:%S +0000'`, or use
 `mise exec -- rake "write[Post title]"` which writes UTC automatically.
 
+### Search indexing
+
+Pages that should not appear in Google are kept out of `sitemap.xml`:
+
+- Archive pages beyond the first (`/blog/page2/` onwards) are `noindex,follow`
+  and are excluded from the sitemap (`_plugins/paginated_archive_sitemap.rb`).
+- Posts under 100 words are `noindex` and excluded from the sitemap
+  (`_plugins/thin_post_enforcement.rb`, limit in `scripts/lib/thin_post.rb`).
+  Set `noindex: false` in a post's front matter to keep a short post indexed.
+- `redirect_from` stubs are `noindex`. Link to a post's current URL, never to a
+  redirecting one, and avoid `+`, `$` and spaces in post slugs.
+
+`scripts/validate_indexability.rb` (part of `rake test` and the CI SEO job)
+fails when the built site lists a `noindex` page or redirect stub in the
+sitemap, or when a page links to a redirect stub.
+
+After publishing a post, open Google Search Console, inspect the new URL and
+choose **Request indexing** (about 10 requests a day are allowed). Google does
+not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
+Every page footer lists the latest posts to help crawlers find them.
+
 ### Git hooks
 
 Enable the repository-managed hooks path once per clone:
