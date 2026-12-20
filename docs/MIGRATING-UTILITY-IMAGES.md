@@ -36,7 +36,7 @@ This ensures optimal performance and crisp display on retina screens.
 
 ```bash
 # Fetch, resize, and convert all utility images (1x and 2x)
-pnpm run fetch:utility-images
+aube run fetch:utility-images
 ```
 
 ### 3. Update Data Files
@@ -83,7 +83,7 @@ Add to your build process (e.g., in Rakefile or CI/CD):
 task :build => [:images, :jekyll]
 
 task :images do
-  sh "pnpm run build:images:all"
+  sh "aube run build:images:all"
 end
 ```
 
@@ -93,7 +93,7 @@ end
 When you update a microsite's screenshot:
 
 1. Download the new image to `assets/images/utilities/`
-2. Run `pnpm run fetch:utility-images` (generates both 1x and 2x webp)
+2. Run `aube run fetch:utility-images` (generates both 1x and 2x webp)
 3. Commit the generated WebP images
 4. Deploy
 

@@ -40,19 +40,19 @@ apt-get install webp
 
 ```bash
 # Convert blog post images (default, side-by-side)
-pnpm run build:images
+aube run build:images
 
 # Fetch utility screenshots from microsites and convert to WebP
-pnpm run fetch:utility-images
+aube run fetch:utility-images
 
 # Update utility images (fetch + convert)
-pnpm run update:utility-images
+aube run update:utility-images
 
 # Force re-download utility images
-pnpm run fetch:utility-images:force
+aube run fetch:utility-images:force
 
 # Convert all blog images
-pnpm run build:images:all
+aube run build:images:all
 ```
 
 ### Manual Conversion
@@ -129,12 +129,12 @@ Utility cards automatically use the `<picture>` element with WebP support. **Web
 
 **For blog images** (side-by-side WebP):
 ```bash
-pnpm run build:images
+aube run build:images
 ```
 
 **For utility screenshots** (automated fetch + convert):
 ```bash
-pnpm run update:utility-images
+aube run update:utility-images
 ```
 
 The conversion scripts:
