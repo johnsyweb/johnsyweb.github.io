@@ -21,6 +21,6 @@ mise exec -- aube install
 
 echo "==> Installing Python dependencies"
 mise exec -- python -m pip install --upgrade pip
-mise exec -- python -m pip install html5lib rdflib
+mise exec -- python -m pip install -r requirements.txt
 
 echo "==> Bootstrap complete"

@@ -82,6 +82,7 @@ exclude:
   - .lighthouserc*.json
   - aube-lock.yaml
   - aube-workspace.yaml
+  - requirements.txt
 
 plugins:
   - jekyll-paginate
