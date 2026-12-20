@@ -114,6 +114,8 @@ Node packages are managed with [aube](https://aube.jdx.dev) (`aube-lock.yaml`, w
 
 [Renovate](https://docs.renovatebot.com/) opens the update pull requests using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, and this repository is listed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). On Renovate branches the `aube-lock` workflow regenerates `aube-lock.yaml`, runs `./script/cibuild` and publishes the `renovate-verify` check. Pull requests from anywhere else get `renovate-verify` from the CI workflow once the required jobs pass. See [ADR 0001](docs/adr/0001-aube-and-renovate.md).
 
+`main` is protected by the `require-ci-clean-build` ruleset from [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra): changes go through pull requests, and `renovate-verify`, `test`, `validate-html` and `validate-seo` must pass before merging. The `build-search-index` and `refresh-readme` jobs commit to `main` with the write deploy key `ci-push` (Actions secret `CI_DEPLOY_KEY`), the only identity that can bypass the ruleset. Keep it as the only write deploy key, because every write key inherits the bypass.
+
 Useful tasks:
 
 ```bash
