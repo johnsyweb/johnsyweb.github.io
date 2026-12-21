@@ -169,6 +169,9 @@ jobs:
           name: jekyll-build
           path: ./_site
 
+      - name: Leave out the published chrome fragments, which are not documents
+        run: rm -r _site/chrome
+
       - name: Run HTML validation and create annotations
         run: |
           set +e
@@ -208,6 +211,9 @@ jobs:
 
       - name: Check indexability
         run: ruby scripts/validate_indexability.rb
+
+      - name: Check the published chrome fragments
+        run: ruby scripts/validate_chrome_contract.rb
 
   # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
   # pushes; this job covers every other pull request so merges are not blocked.

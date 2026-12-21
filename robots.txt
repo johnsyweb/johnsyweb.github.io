@@ -19,7 +19,7 @@ Disallow: /
 
 # Allow all other search engines
 User-agent: *
-Disallow:
+Disallow: /chrome/
 
 # Sitemap location
 Sitemap: https://www.johnsy.com/sitemap-index.xml
