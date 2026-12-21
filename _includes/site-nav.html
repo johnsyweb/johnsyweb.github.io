@@ -1,0 +1,32 @@
+{% comment %}
+  The main navigation. Usage: {% include site-nav.html current_url=page.url %}
+  Without current_url, no item is marked as the current page, which is how the published fragment renders.
+{% endcomment %}
+{% assign current_url = include.current_url | default: '' %}
+<nav aria-label="Main navigation">
+  <ul class="main-nav">
+    {% for nav in site.data.navigation %}
+      {% assign is_current = false %}
+      {% if current_url == nav.url %}
+        {% assign is_current = true %}
+      {% elsif nav.url != '/' %}
+        {% if current_url contains nav.url %}
+          {% assign is_current = true %}
+        {% endif %}
+      {% endif %}
+      {% assign accesskey = nav.title | slice: 0, 1 | downcase %}
+      {% assign accesskey_label = nav.title | slice: 0, 1 %}
+      {% assign accesskey_rest = nav.title | slice: 1, nav.title.size %}
+      <li>
+        <a
+          href="{{ site.url }}{{ nav.url }}"
+          accesskey="{{ accesskey }}"
+          title="{{ nav.title }} (Access key: Alt+Shift+{{ accesskey_label }} on Windows, Control+Option+{{ accesskey_label }} on macOS)"
+          {% if is_current %}aria-current="page"{% endif %}
+        >
+          <span class="accesskey-letter">{{ accesskey_label }}</span><span class="accesskey-rest">{{ accesskey_rest }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
