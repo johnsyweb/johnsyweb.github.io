@@ -102,6 +102,26 @@ Pages that should not appear in Google are kept out of `sitemap.xml`:
 fails when the built site lists a `noindex` page or redirect stub in the
 sitemap, or when a page links to a redirect stub.
 
+### Site chrome for other sites
+
+The header, main navigation and footer are rendered by `_includes/site-header.html`,
+`_includes/site-nav.html` and `_includes/site-footer.html`, and published as
+page-agnostic fragments for microsites under `www.johnsy.com` to fetch when they
+deploy:
+
+- `https://www.johnsy.com/chrome/v1/header.html`: the site title and tagline
+- `https://www.johnsy.com/chrome/v1/nav.html`: the main navigation, with no page marked current
+- `https://www.johnsy.com/chrome/v1/footer.html`: the footer
+
+Links are absolute, and breadcrumbs, the `<head>` and the content stay with each
+microsite. The fragments are served as HTML but are not documents, so CI leaves
+them out of HTML validation and `robots.txt` asks crawlers to skip them. Other
+sites' deploys depend on them, so `scripts/validate_chrome_contract.rb` (part of
+`rake test` and the CI SEO job) fails the build if one goes missing or empty,
+loses what microsites rely on, links to a navigation item that is not there, or
+stops using absolute links. Make a breaking change under a new version path
+(`/chrome/v2/`), and keep `v1` until the microsites have moved.
+
 After publishing a post, open Google Search Console, inspect the new URL and
 choose **Request indexing** (about 10 requests a day are allowed). Google does
 not support IndexNow, so new posts can otherwise sit undiscovered for weeks.
