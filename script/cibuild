@@ -5,6 +5,7 @@ set -euo pipefail
 root="$(dirname "$0")"
 
 "$root/ci-install"
+"$root/audit"
 
 cd "$root/.."
 bundle exec rake test_ruby
