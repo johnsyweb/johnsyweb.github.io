@@ -59,6 +59,9 @@ jobs:
       - name: Optimize blog post images to WebP
         run: aube run build:images
 
+      - name: Audit
+        run: ./script/audit
+
       - name: Run Ruby unit tests
         run: bundle exec rake test_ruby
 

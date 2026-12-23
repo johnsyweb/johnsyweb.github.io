@@ -239,3 +239,7 @@ The script builds the site, runs Pagefind, and refreshes the assets in `assets/p
 - 2026-07-13: [The Ultimate Principle of Simplicity](https://www.johnsy.com/blog/2026/07/13/the-ultimate-principle-of-simplicity/)
 
 <!-- END TOC -->
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
