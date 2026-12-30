@@ -18,6 +18,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # glyptodont dates TODOs with git blame, which needs full history.
+          fetch-depth: 0
 
       - name: Set up toolchain with mise
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca
@@ -61,6 +64,9 @@ jobs:
 
       - name: Audit
         run: ./script/audit
+
+      - name: Check overdue TODOs
+        run: ./script/todos
 
       - name: Run Ruby unit tests
         run: bundle exec rake test_ruby

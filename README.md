@@ -142,6 +142,7 @@ Useful tasks:
 mise run cibuild      # the merge-gate checks: install, unit tests, production build
 mise run update       # refresh tools and dependencies after git pull
 mise run update-deps  # show outdated Node packages and bump within package.json ranges
+mise run todos        # fail when a TODO is more than 7 days old (needs Docker and full git history)
 ```
 
 ### Git hooks
@@ -243,3 +244,5 @@ The script builds the site, runs Pagefind, and refreshes the assets in `assets/p
 ## Dependency audit
 
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+When a security fix is too new for `minimumReleaseAge`, add that release to `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and mark temporary overrides with a `TODO`. [glyptodont](https://github.com/johnsyweb/glyptodont) fails CI and `mise run cibuild` once a TODO is more than seven days old, so those pins are removed after the release has aged out. Run the check with `mise run todos`, which needs Docker and the full git history. Pre-existing TODOs that are not part of that reminder are listed in [`.glyptodont.yaml`](.glyptodont.yaml).

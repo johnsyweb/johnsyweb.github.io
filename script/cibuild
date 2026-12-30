@@ -6,6 +6,7 @@ root="$(dirname "$0")"
 
 "$root/ci-install"
 "$root/audit"
+"$root/todos"
 
 cd "$root/.."
 bundle exec rake test_ruby
