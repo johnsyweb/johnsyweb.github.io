@@ -32,6 +32,10 @@ file = "script/update-deps"
 description = "Run the merge-gate checks: install, unit tests and a production build"
 file = "script/cibuild"
 
+[tasks.todos]
+description = "Fail on TODOs older than the release-age window"
+run = "./script/todos"
+
 
 [tasks.setup]
 description = "Set up the project after a fresh clone, including git hooks"
