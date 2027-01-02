@@ -89,7 +89,9 @@ async function convertToWebPResized(
       .webp({ quality })
       .toFile(outputPath);
   } catch (error) {
-    throw new Error(`sharp conversion failed: ${error.message}`);
+    throw new Error(`sharp conversion failed: ${error.message}`, {
+      cause: error,
+    });
   }
 }
 
