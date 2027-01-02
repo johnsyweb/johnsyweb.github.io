@@ -16,6 +16,7 @@ This project uses [mise](https://mise.jdx.dev) for Ruby, Node, and [aube](https:
 All Rake tasks run subshell commands (bundle, jekyll, aube, node, ruby) via `mise exec`, so builds and tests use the versions in `mise.toml`.
 
 `mise run server` runs four processes:
+
 - **Initial image conversion**: Generates missing WebP assets before Jekyll starts
 - **CSS watcher**: Automatically minifies CSS files when they change
 - **JS watcher**: Automatically minifies JavaScript files when they change
@@ -55,7 +56,7 @@ mise exec -- bundle exec jekyll build
 node scripts/seo-audit.mjs
 ```
 
-Duplicate `<meta name="description">` values are reported across **blog posts and pages** under the audited paths. Each cluster lists every URL so you can add a unique `description` in front matter. Tune behaviour with environment variables: `SEO_DESC_DUP_SEVERITY` (`error` or `warn`, default `error`), `SEO_DESC_DUP_INCLUDE_POSTS` (set to `0` to skip posts in duplicate detection), `SEO_DESC_DUP_MAX_PAGES` (default `1`: fail or warn when *more than* this many URLs share one description — so two URLs with the same meta string is a hit). CI currently sets `SEO_DESC_DUP_SEVERITY=warn` until duplicates are worked through.
+Duplicate `<meta name="description">` values are reported across **blog posts and pages** under the audited paths. Each cluster lists every URL so you can add a unique `description` in front matter. Tune behaviour with environment variables: `SEO_DESC_DUP_SEVERITY` (`error` or `warn`, default `error`), `SEO_DESC_DUP_INCLUDE_POSTS` (set to `0` to skip posts in duplicate detection), `SEO_DESC_DUP_MAX_PAGES` (default `1`: fail or warn when _more than_ this many URLs share one description — so two URLs with the same meta string is a hit). CI currently sets `SEO_DESC_DUP_SEVERITY=warn` until duplicates are worked through.
 
 ### Book reviews
 
@@ -175,17 +176,17 @@ The homepage features a showcase of microsites, similar to the parkrun utilities
   title: Display Name
   url: https://www.johnsy.com/path/
   image: https://www.johnsy.com/path/og-image.png
-  image_alt: "Alt text for the preview image"
-  description: "Brief description of what the microsite does"
-  purpose: "One-line purpose statement"
+  image_alt: 'Alt text for the preview image'
+  description: 'Brief description of what the microsite does'
+  purpose: 'One-line purpose statement'
   features:
     - Feature one
     - Feature two
     - Feature three
   seo:
-    keywords: "comma, separated, keywords"
-    schema_type: "WebApplication"  # or "SoftwareApplication"
-    audience: "Target audience description"
+    keywords: 'comma, separated, keywords'
+    schema_type: 'WebApplication' # or "SoftwareApplication"
+    audience: 'Target audience description'
 ```
 
 3. The microsite will automatically appear on the homepage
@@ -217,9 +218,8 @@ This site uses [Pagefind](https://pagefind.app/) for client-side search. After a
 
 The script builds the site, runs Pagefind, and refreshes the assets in `assets/pagefind/`. If you are using a custom Ruby version manager, ensure the environment can run `bundle exec jekyll build` first.
 
-
-
 <!-- BEGIN TOC -->
+
 ## Website Sections
 
 - [About](https://www.johnsy.com/about/)
@@ -246,3 +246,7 @@ The script builds the site, runs Pagefind, and refreshes the assets in `assets/p
 Dependencies are audited on every pull request and push to `main`, and weekly by the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
 
 When a security fix is too new for `minimumReleaseAge`, add that release to `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and mark temporary overrides with a `TODO`. The same marker belongs on any other temporary pin, such as holding a mise tool below a release the current toolchain cannot install, or pinning a gem to a commit that builds on the current Ruby. [glyptodont](https://github.com/johnsyweb/glyptodont) fails CI and `mise run cibuild` once a TODO is more than seven days old, so those pins are removed after the blocker has cleared. Run the check with `mise run todos`, which needs Docker and the full git history. Pre-existing TODOs that are not part of that reminder are listed in [`.glyptodont.yaml`](.glyptodont.yaml).
+
+## License
+
+[MIT](LICENSE)
