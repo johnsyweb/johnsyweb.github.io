@@ -3,6 +3,7 @@ ruby = "4.0.10"
 node = "26.15.1"
 python = "3.15.3"
 aube = "2.13.0"
+# Held below 2.20.0: that release is signed from main, and current mise expects a tag.
 hk = "2.19.0"
 
 [env]

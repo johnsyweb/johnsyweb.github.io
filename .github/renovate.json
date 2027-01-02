@@ -11,5 +11,13 @@
       ],
       "datasourceTemplate": "docker"
     }
+  ],
+  "packageRules": [
+    {
+      "description": "TODO: unpin hk once a released mise accepts packslips signed from main",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["hk"],
+      "allowedVersions": "<2.20.0"
+    }
   ]
 }
