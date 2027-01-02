@@ -219,7 +219,6 @@ This site uses [Pagefind](https://pagefind.app/) for client-side search. After a
 The script builds the site, runs Pagefind, and refreshes the assets in `assets/pagefind/`. If you are using a custom Ruby version manager, ensure the environment can run `bundle exec jekyll build` first.
 
 <!-- BEGIN TOC -->
-
 ## Website Sections
 
 - [About](https://www.johnsy.com/about/)
